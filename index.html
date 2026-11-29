@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sl">
+<html lang="sl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -287,7 +287,6 @@ a,button{-webkit-tap-highlight-color:transparent}
       <li><a href="#mesta">Drugje deluje</a></li>
       <li><a class="cta" href="#korak">Ukrepaj</a></li>
     </ul>
-    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Preklopi svetlo ali temno temo">◐</button>
   </div>
 </nav>
 
@@ -590,13 +589,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 <script src="data/sezona.js"></script>
 <script>
 (function(){
-  var root=document.documentElement, tb=document.getElementById('themeBtn');
-  try{var t=localStorage.getItem('theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
-  tb.addEventListener('click',function(){
-    var dark = root.getAttribute('data-theme')==='dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
-    var n = dark?'light':'dark'; root.setAttribute('data-theme',n);
-    try{localStorage.setItem('theme',n);}catch(e){}
-  });
 
   // organi
   var organs=document.querySelectorAll('.organ');
