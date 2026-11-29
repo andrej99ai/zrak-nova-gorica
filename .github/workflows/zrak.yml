@@ -1,0 +1,24 @@
+name: Shrani meritve zraka
+on:
+  schedule:
+    - cron: '50 * * * *'   # vsako uro, 50 minut čez polno uro (ARSO objavi ~45 min čez)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  shrani:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/shrani-uro.mjs
+      - name: Shrani spremembe
+        run: |
+          if git diff --quiet; then echo "Ni sprememb"; exit 0; fi
+          git config user.name "zrak-bot"
+          git config user.email "zrak-bot@users.noreply.github.com"
+          git add data/sezona.js
+          git commit -m "Meritve zraka $(date -u +%F' '%H:%M)"
+          git push
