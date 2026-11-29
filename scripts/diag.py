@@ -40,7 +40,7 @@ for u in urls:
     df = df[(df['Validity'] > 0) & df['Value'].notna()]
     end = pd.to_datetime(df['End'])
     if getattr(end.dt, 'tz', None) is not None: end = end.dt.tz_convert('Etc/GMT-1').dt.tz_localize(None)
-    e = pd.Series(df['Value'].values, index=end).sort_index()
+    e = pd.Series(df['Value'].astype(float).values, index=end).sort_index()
     e = e[~e.index.duplicated()]
     e = e[e.index >= pd.Timestamp('2026-10-30')]
     if len(e) < 100: print('  premalo podatkov', len(e)); continue
