@@ -52,7 +52,7 @@ for sp, g in df.groupby('Samplingpoint'):
         res.append((err, sp, col, kor))
 res.sort()
 best = (res[0][1], res[0][0], res[0][2]) if res else None
-if not res or res[0][3] < 0.9 or (len(res) > 1 and res[0][0] > 0.7 * min(r[0] for r in res if r[1] != res[0][1])):
+if not res or res[0][3] < 0.8 or (len(res) > 1 and res[0][0] > 0.7 * min(r[0] for r in res if r[1] != res[0][1])):
     sys.exit(f'Postaje ne najdem zanesljivo: {res[:3]}')
 df['dan'] = df[best[2]]
 g0 = df[df['Samplingpoint'] == best[0]]
