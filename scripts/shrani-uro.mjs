@@ -30,6 +30,11 @@ for (const [d, vals] of Object.entries(poDnevih)) {
   if (vals.length >= 18) data.dnevi[d] = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
 }
 
+// najvišja urna meritev dneva (dan je slab, če vsaj ena ura preseže mejo)
+data.maks ||= {};
+const dd = dan(p.do);
+data.maks[dd] = Math.max(data.maks[dd] ?? 0, Math.round(p.pm25));
+
 // urne podatke hranimo samo za zadnje 3 dni
 const meja = new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10);
 for (const k of Object.keys(data.ure)) if (dan(k) < meja) delete data.ure[k];
