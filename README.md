@@ -1,6 +1,6 @@
 # Dihamo, kar kurimo
 
-Spletna stran kampanje za čistejši zimski zrak v Novi Gorici: https://zrak-nova-gorica.vercel.app
+Spletna stran kampanje za čistejši zimski zrak v Novi Gorici: https://zraknovagorica.si (rezervni naslov: https://zrak-nova-gorica.vercel.app)
 
 ## Kako merimo
 
