@@ -668,7 +668,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   var seasons={}; var ALL=Object.assign({},AV||{},MX||{}); Object.keys(ALL).forEach(function(d){var s=seasonOf(d); if(s!=null){(seasons[s]=seasons[s]||0); if(ALL[d]!=null) seasons[s]++;}});
   var now=new Date(), curS=now.getMonth()+1>=10?now.getFullYear():(now.getMonth()+1<=4?now.getFullYear()-1:null);
   if(curS!=null) seasons[curS]=seasons[curS]||0;
-  var sKeys=Object.keys(seasons).map(Number).sort();
+  var sKeys=Object.keys(seasons).map(Number).filter(function(k){return k>=2025;}).sort();
   var histBtn=document.getElementById('histBtn'), hist=document.getElementById('hist');
   var m0=now.getMonth()+1, poletje=(m0>=5&&m0<=9);
   if(poletje || !sKeys.length){ histBtn.style.display='none'; }
