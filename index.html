@@ -163,7 +163,7 @@ footer li{margin-bottom:6px}
 .now .wrap{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .now .lbl{font-size:.82rem;color:#9aa3a9;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 .pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;border-radius:99px;padding:5px 14px;font-size:.95rem;background:#3a4046;color:#fff}
-.pill[data-l="0"]{background:#2f7d4f}.pill[data-l="1"]{background:#b8901a}.pill[data-l="2"]{background:#c8321e}.pill[data-l="3"]{background:#7d1f3d}
+.pill[data-l="0"]{background:#2f7d4f}.pill[data-l="1"]{background:#d9622b}.pill[data-l="2"]{background:#c8321e}.pill[data-l="3"]{background:#7d1f3d}
 .now .val{font-size:1.05rem}.now .val b{font-size:1.35rem}
 .now .meta{font-size:.82rem;color:#9aa3a9}
 .now .meta a{color:#ff9a86}
@@ -183,7 +183,7 @@ footer li{margin-bottom:6px}
 .mon h4{margin:0 0 6px;font-size:.8rem;color:#9aa3a9;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 .d{aspect-ratio:1;border-radius:3px;background:#262b30;position:relative}
-.d[data-l="0"]{background:#2f7d4f}.d[data-l="1"]{background:#b8901a}.d[data-l="2"]{background:#c8321e}.d[data-l="3"]{background:#7d1f3d}
+.d[data-l="0"]{background:#2f7d4f}.d[data-l="1"]{background:#d9622b}.d[data-l="2"]{background:#c8321e}.d[data-l="3"]{background:#7d1f3d}
 .d.x{background:transparent}
 .d:hover{outline:2px solid #fff;z-index:1}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:#b9c0c5;margin-top:14px}
@@ -262,7 +262,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 </head>
 <body>
 
-<div class="draft" title="Stran ni objavljena na spletu">OSNUTEK · ni objavljeno</div>
 
 <nav class="top" aria-label="Glavna navigacija">
   <div class="wrap">
@@ -296,10 +295,10 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="cal" id="cal"></div>
     <div class="tip" id="tip"></div>
     <div class="legend">
-      <span><i style="background:#2f7d4f"></i>do 15 (priporočilo SZO)</span>
-      <span><i style="background:#b8901a"></i>15–25</span>
-      <span><i style="background:#c8321e"></i>25–50 (nad mejo EU 2030)</span>
-      <span><i style="background:#7d1f3d"></i>nad 50</span>
+      <span><i style="background:#2f7d4f"></i>do 15: v mejah priporočila SZO</span>
+      <span><i style="background:#d9622b"></i>15–30: nad priporočilom (do 2×)</span>
+      <span><i style="background:#c8321e"></i>30–45: 2–3× nad priporočilom</span>
+      <span><i style="background:#7d1f3d"></i>nad 45: več kot 3× nad priporočilom</span>
       <span><i style="background:#262b30"></i>ni podatka</span>
     </div>
     <p class="src" id="histSrc" style="margin-top:10px"></p>
@@ -565,7 +564,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <li>Novica MONG ne navaja koncentracij ali deležev virov za raziskavo UNG. Ko dobimo polno poročilo, dodamo graf.</li>
         <li>Kdo lahko sprejme posamezen ukrep je naša presoja. Besedila ljubljanskega odloka nismo mogli prebrati v celoti, pristojnosti redarstva pa še nismo preverili.</li>
         <li>Številke drugih mest so povzete po navedenih virih in jih pred objavo še enkrat preverimo.</li>
-        <li>Trenutno stanje zraka bere zadnjo urno meritev ARSO (postaja NG Grčna). Ko je zbranih vsaj 18 ur, prikažemo povprečje zadnjih 24 ur. Barve sledijo priporočilu SZO (15) in dnevni meji EU za 2030 (25), ki veljata za dnevna povprečja.</li>
+        <li>Trenutno stanje zraka bere zadnjo urno meritev ARSO (postaja NG Grčna). Ko je zbranih vsaj 18 ur, prikažemo povprečje zadnjih 24 ur. Merilo je priporočilo Svetovne zdravstvene organizacije za dnevno povprečje PM2,5 (15 µg/m³), ki je strožje od zakonskih mej EU (dnevna meja od leta 2030: 25 µg/m³). »Dober« pomeni, da je zrak v mejah tega priporočila; vse nad tem prikažemo kot slabo.</li>
         <li>Obrazec za podporo je samo osnutek in ne shranjuje ničesar. Facebook stran in Instagram profil še ne obstajata. Stran ni objavljena na spletu.</li>
       </ul>
     </div>
@@ -635,7 +634,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 
   // ŽIVO STANJE + PREGLED SEZONE
   var S=window.SEZONA||{dnevi:{},ure:{}}; S.ure=S.ure||{}; S.dnevi=S.dnevi||{};
-  var LV=[{t:'DOBER',max:15},{t:'ZMEREN',max:25},{t:'SLAB',max:50},{t:'ZELO SLAB',max:1e9}];
+  var LV=[{t:'DOBER',max:15},{t:'SLAB',max:30},{t:'ZELO SLAB',max:45},{t:'IZJEMNO SLAB',max:1e9}];
   function lvl(v){for(var i=0;i<LV.length;i++) if(v<=LV[i].max) return i; return 3;}
   function parseK(k){return new Date(k.replace(' ','T')+':00');}
   function fmt(k){var d=parseK(k);return d.getDate()+'. '+(d.getMonth()+1)+'. ob '+String(d.getHours()).padStart(2,'0')+':00';}
@@ -677,7 +676,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       for(var i=0;i<first;i++){var e=document.createElement('div');e.className='d x';g.appendChild(e);}
       for(var d=1;d<=dim;d++){
         var k=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'), v=S.dnevi[k], c=document.createElement('div'); c.className='d';
-        if(v!=null){c.dataset.l=lvl(v); n++; if(v>25) over++; if(v>15) over15++; if(worst==null||v>worst){worst=v;worstD=k;}}
+        if(v!=null){c.dataset.l=lvl(v); n++; if(v>15) over15++; if(worst==null||v>worst){worst=v;worstD=k;}}
         c.title=d+'. '+m+'. '+y+': '+(v!=null?v+' µg/m³':'ni podatka'); c.tabIndex=-1;
         c.addEventListener('mouseenter',function(){document.getElementById('tip').textContent=this.title;});
         c.addEventListener('click',function(){document.getElementById('tip').textContent=this.title;});
@@ -686,7 +685,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       box.appendChild(g); cal.appendChild(box);
     });
     var hs=document.getElementById('hsum');
-    hs.innerHTML=n? '<div><b>'+over+'</b><span>dni nad mejo EU 2030 (25)</span></div><div><b>'+over15+'</b><span>dni nad priporočilom SZO (15)</span></div><div><b>'+n+'</b><span>dni z meritvijo</span></div>'+(worst!=null?'<div><b>'+worst+'</b><span>najslabši dan ('+(+worstD.slice(8))+'. '+(+worstD.slice(5,7))+'.)</span></div>':'')
+    hs.innerHTML=n? '<div><b>'+over15+'</b><span>dni nad priporočilom SZO (15 µg/m³)</span></div><div><b>'+Math.round(100*over15/n)+' %</b><span>dni z meritvijo je bilo slabih</span></div><div><b>'+n+'</b><span>dni z meritvijo</span></div>'+(worst!=null?'<div><b>'+worst+'</b><span>najslabši dan ('+(+worstD.slice(8))+'. '+(+worstD.slice(5,7))+'.), '+(Math.round(worst/15*10)/10+'').replace('.',',')+'× nad priporočilom</span></div>':'')
       : '<div><span>Za to sezono še ni shranjenih dnevnih podatkov. Ko je stran objavljena, se vsak dan doda samodejno.</span></div>';
     document.getElementById('histSrc').textContent='Vir: ARSO. '+(sy<=2024?'Podatki 2024 niso dokončno potrjeni. Sezoni 2023/24 in 2024/25 sta delni (januar–marec oz. oktober–december 2024).':'Dnevno povprečje izračunamo iz urnih meritev, ko jih je vsaj 18.');
   }
