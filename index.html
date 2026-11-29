@@ -683,7 +683,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   var histBtn=document.getElementById('histBtn'), hist=document.getElementById('hist');
   var m0=now.getMonth()+1, poletje=(m0>=5&&m0<=9);
   if(poletje || !sKeys.length){ histBtn.style.display='none'; }
-  histBtn.addEventListener('click',function(){var o=histBtn.getAttribute('aria-expanded')==='true';histBtn.setAttribute('aria-expanded',String(!o));hist.classList.toggle('open',!o);histBtn.textContent='Pregled kurilne sezone '+(o?'▾':'▴');});
+  histBtn.addEventListener('click',function(){var o=histBtn.getAttribute('aria-expanded')==='true';histBtn.setAttribute('aria-expanded',String(!o));hist.classList.toggle('open',!o);histBtn.textContent='Pregled kurilne sezone '+(o?'▾':'▴'); if(o){ window.scrollTo(0,0); }});
   var sBox=document.getElementById('seasons');
   function draw(sy){
     curSy=sy; DV=(MODE==='avg'?AV:MX)||{};
