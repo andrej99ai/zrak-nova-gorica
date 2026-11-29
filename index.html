@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dihamo, kar kurimo</title>
+<meta name="description" content="Pozimi v Novi Gorici vdihavamo dim s strupenimi kovinami. Kaj to dela našemu zdravju, dokazi in kaj zahtevamo od občine.">
+<style>
+:root{
+  --bg:#f5f3ee; --surface:#ffffff; --ink:#1d2124; --muted:#5b6268; --line:#e1ddd3;
+  --smoke:#16191c; --smoke-2:#262c31; --red:#c8321e; --red-ink:#a3240f; --red-soft:#fbe9e5;
+  --accent:#e0892f; --radius:14px; --max:1080px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131619; --surface:#1d2125; --ink:#ecebe6; --muted:#a3aab0; --line:#2f353a;
+    --red:#ef5a43; --red-ink:#ff8a75; --red-soft:#3a1d18;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131619; --surface:#1d2125; --ink:#ecebe6; --muted:#a3aab0; --line:#2f353a;
+  --red:#ef5a43; --red-ink:#ff8a75; --red-soft:#3a1d18;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--red-ink)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:76px 0;border-top:1px solid var(--line)}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.01em}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:740px}
+.src{font-size:.82rem;color:var(--muted)}
+.src a{color:inherit}
+.eyebrow{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;color:var(--red-ink);margin-bottom:10px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--red-soft);color:var(--red-ink);vertical-align:middle}
+.assume{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:99px;border:1px dashed currentColor;opacity:.8;margin-left:4px;vertical-align:middle;cursor:help}
+
+nav.top{position:sticky;top:0;z-index:10;background:rgba(14,16,18,.92);backdrop-filter:blur(6px);color:#fff}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:54px}
+nav.top ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:.9rem}
+nav.top a{color:#dfe3e6;text-decoration:none}
+nav.top a:hover{color:#fff}
+nav.top .cta{background:var(--red);color:#fff;padding:5px 12px;border-radius:99px;font-weight:700}
+@media (max-width:820px){nav.top ul li:not(:last-child){display:none}}
+.theme-toggle{font:inherit;font-size:.85rem;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:99px;padding:4px 10px;cursor:pointer}
+
+/* HERO */
+.hero{background:linear-gradient(180deg,var(--smoke-2),var(--smoke));color:#f1f1ee;padding:84px 0 70px;border:0;position:relative;overflow:hidden;min-height:92vh;display:flex;align-items:center}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;width:100%}
+.hero .eyebrow{color:#ff8a75}
+.hero h1{font-size:clamp(2.3rem,7vw,4.6rem);max-width:14ch;letter-spacing:-.02em}
+.hero h1 .el{color:#ff6a52;white-space:nowrap}
+.hero .lead{color:#cfd4d8;font-size:1.2rem}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:36px 0 12px;max-width:900px}
+.fig{border-left:3px solid #ff6a52;padding:4px 0 4px 16px}
+.fig .n{font-size:clamp(2.8rem,8vw,4.4rem);font-weight:850;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.fig .t{color:#d9dde0;font-size:.98rem;margin-top:6px}
+.fig .s{font-size:.78rem;color:#9aa3a9;margin-top:6px}
+.fig .s a{color:inherit}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;border-radius:99px;padding:12px 22px;text-decoration:none;cursor:pointer;border:0}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.scrollhint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#8d969c;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* TELO */
+.body-grid{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start}
+@media (max-width:820px){.body-grid{grid-template-columns:1fr}.body-svg{max-width:220px;margin:0 auto}}
+.body-svg svg{width:100%;height:auto}
+.body-svg .organ{fill:var(--line);transition:fill .2s}
+.body-svg .organ.on{fill:var(--red)}
+.harms{display:grid;gap:12px}
+.harm{display:grid;grid-template-columns:52px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;cursor:default;transition:border-color .15s}
+.harm:hover,.harm:focus-within{border-color:var(--red)}
+.harm .ico{font-size:1.8rem;line-height:1.2}
+.harm h3{margin:0 0 4px}
+.harm p{margin:0;color:var(--muted);font-size:.96rem}
+.proof{margin-top:28px;background:var(--smoke);color:#eee;border-radius:var(--radius);padding:26px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+@media (max-width:640px){.proof{grid-template-columns:1fr}}
+.proof .big{font-size:3.4rem;font-weight:850;color:#ff6a52;line-height:1}
+.proof p{margin:0}
+.proof .src{color:#9aa3a9;margin-top:8px}
+
+/* DOKAZI */
+.evid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card.hot{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.card h3 .yr{color:var(--red-ink)}
+.card ul{padding-left:18px;margin:0 0 1em}
+.card li{margin-bottom:6px}
+.bars{display:grid;gap:9px;margin:14px 0}
+.bar{display:grid;grid-template-columns:140px 1fr 44px;gap:10px;align-items:center;font-size:.9rem}
+.bar .track{height:13px;background:color-mix(in srgb,var(--line) 80%,transparent);border-radius:7px;overflow:hidden}
+.bar .fill{height:100%;border-radius:7px;background:var(--muted);width:0;transition:width .9s ease}
+.bar.hl .fill{background:var(--red)}
+.bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.bar{grid-template-columns:105px 1fr 40px;font-size:.84rem}}
+.timeline{display:flex;align-items:center;gap:0;margin:34px 0 8px;flex-wrap:wrap}
+.tl{flex:1;min-width:160px;text-align:center;padding:14px 8px;position:relative}
+.tl b{display:block;font-size:2rem;color:var(--red-ink)}
+.tl span{font-size:.92rem;color:var(--muted)}
+.tl + .tl::before{content:"";position:absolute;left:-10%;top:32px;width:20%;border-top:2px dashed var(--line)}
+.warn{margin-top:22px;background:var(--red-soft);border-left:4px solid var(--red);border-radius:8px;padding:16px 18px}
+
+/* ZAHTEVE */
+.demands{counter-reset:d;display:grid;gap:14px}
+.demand{counter-increment:d;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px 20px 74px;position:relative}
+.demand::before{content:counter(d);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font-weight:850;display:grid;place-items:center;font-size:1.1rem}
+.demand h3{margin-bottom:6px}
+.demand .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--muted);margin-top:8px}
+.demand .meta b{color:var(--ink)}
+.who{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--line) 70%,transparent);color:var(--ink)}
+.who.obc{background:#e4efe6;color:#1f5a33}
+.who.drz{background:#e3e9f3;color:#23406e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .who.obc{background:#1f3326;color:#9bd4ad}:root:not([data-theme="light"]) .who.drz{background:#1d2738;color:#a8c0e8}}
+:root[data-theme="dark"] .who.obc{background:#1f3326;color:#9bd4ad}
+:root[data-theme="dark"] .who.drz{background:#1d2738;color:#a8c0e8}
+
+/* MESTA */
+.cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.city{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.city .where{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.city h3{margin:2px 0 8px}
+.city .res{font-size:1.5rem;font-weight:850;color:var(--red-ink);line-height:1.15;margin-bottom:6px}
+.city p{color:var(--muted);font-size:.92rem;margin-bottom:8px}
+
+/* KORAK */
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:26px 0}
+.choice{font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:var(--radius);padding:20px;cursor:pointer;transition:border-color .15s,transform .15s}
+.choice:hover{border-color:var(--red);transform:translateY(-2px)}
+.choice[aria-expanded="true"]{border-color:var(--red);background:var(--red-soft)}
+.choice .ico{font-size:1.8rem}
+.choice b{display:block;font-size:1.15rem;margin:8px 0 4px}
+.choice span{color:var(--muted);font-size:.93rem}
+.panel{display:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.panel.open{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 1em}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 46px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.stat{font-size:2rem;font-weight:850;color:var(--red-ink);line-height:1.1;margin-bottom:6px}
+.share{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.share textarea{font:inherit;flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.note{font-size:.88rem;color:var(--muted)}
+
+footer{background:var(--smoke);color:#cfd4d8;padding:56px 0;font-size:.92rem}
+footer h2{color:#fff;font-size:1.4rem}
+footer a{color:#ff9a86}
+footer ol{padding-left:20px}
+footer li{margin-bottom:6px}
+.assumptions{background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.25);border-radius:var(--radius);padding:18px 22px;margin:26px 0}
+.draft{position:fixed;right:12px;bottom:12px;z-index:20;background:#7a2a1c;color:#fff;font-size:.75rem;font-weight:700;padding:6px 10px;border-radius:8px;opacity:.92}
+
+/* ŽIVO STANJE */
+.now{background:#0e1012;color:#eef0f1;border-bottom:1px solid #2a2f33}
+.now .wrap{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.now .lbl{font-size:.82rem;color:#9aa3a9;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;border-radius:99px;padding:5px 14px;font-size:.95rem;background:#3a4046;color:#fff}
+.pill[data-l="0"]{background:#2f7d4f}.pill[data-l="1"]{background:#b8901a}.pill[data-l="2"]{background:#c8321e}.pill[data-l="3"]{background:#7d1f3d}
+.now .val{font-size:1.05rem}.now .val b{font-size:1.35rem}
+.now .meta{font-size:.82rem;color:#9aa3a9}
+.now .meta a{color:#ff9a86}
+.now .hist-btn{margin-left:auto;font:inherit;font-size:.88rem;font-weight:700;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 14px;cursor:pointer}
+.now .hist-btn[aria-expanded="true"]{background:#fff;color:#111}
+.hist{display:none;background:#14171a;color:#e6e8ea;border-bottom:1px solid #2a2f33}
+.hist.open{display:block;animation:fade .25s ease}
+.hist .wrap{padding-top:22px;padding-bottom:26px}
+.hist h2{color:#fff;font-size:1.35rem;margin-bottom:6px}
+.seasons{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.seasons button{font:inherit;font-size:.85rem;background:transparent;color:#dfe3e6;border:1px solid #3a4046;border-radius:99px;padding:5px 12px;cursor:pointer}
+.seasons button[aria-pressed="true"]{background:#fff;color:#111;border-color:#fff;font-weight:700}
+.hsum{display:flex;gap:10px 26px;flex-wrap:wrap;margin-bottom:16px}
+.hsum div b{display:block;font-size:1.9rem;line-height:1.1;color:#fff}
+.hsum div span{font-size:.82rem;color:#9aa3a9}
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.mon h4{margin:0 0 6px;font-size:.8rem;color:#9aa3a9;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.d{aspect-ratio:1;border-radius:3px;background:#262b30;position:relative}
+.d[data-l="0"]{background:#2f7d4f}.d[data-l="1"]{background:#b8901a}.d[data-l="2"]{background:#c8321e}.d[data-l="3"]{background:#7d1f3d}
+.d.x{background:transparent}
+.d:hover{outline:2px solid #fff;z-index:1}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:#b9c0c5;margin-top:14px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tip{min-height:1.4em;font-size:.88rem;color:#fff;margin-top:10px}
+.hist .src{color:#8d969c}
+@media (max-width:900px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+  .now .wrap{gap:6px 10px}
+  .now .lbl{width:100%}
+  .now .hist-btn{margin-left:0;width:100%}
+  .cal{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .hsum{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hsum div b{font-size:1.5rem}
+}
+section,header{scroll-margin-top:54px}
+.signup{display:grid;gap:10px;max-width:520px;margin:6px 0 4px}
+.signup label{font-weight:700;font-size:.95rem}
+.signup input[type=email]{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.signup .chk{display:grid;grid-template-columns:22px 1fr;gap:8px;font-weight:400;font-size:.92rem;color:var(--muted);align-items:start}
+.signup .chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--red)}
+.signup .btn{justify-self:start}
+.social{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (max-width:640px){.signup .btn{justify-self:stretch;justify-content:center}}
+img,svg,canvas{max-width:100%}
+a,button{-webkit-tap-highlight-color:transparent}
+
+/* TELEFONI */
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  section{padding:48px 0}
+  h2{font-size:1.6rem}
+  .lead{font-size:1.02rem}
+  .hero{min-height:auto;padding:56px 0 64px}
+  .hero h1{font-size:2.35rem}
+  .hero .lead{font-size:1.04rem}
+  .figs{gap:14px;margin:26px 0 8px}
+  .fig .n{font-size:2.6rem}
+  .fig .t{font-size:.94rem}
+  .cta-row .btn{flex:1 1 100%;justify-content:center}
+  .scrollhint{display:none}
+  .body-svg{display:none}
+  .harm{grid-template-columns:38px 1fr;gap:10px;padding:14px}
+  .harm .ico{font-size:1.5rem}
+  .proof{padding:20px;gap:10px}
+  .proof .big{font-size:2.6rem}
+  .card{padding:18px}
+  .timeline{flex-direction:column;align-items:stretch;margin:26px 0 4px;border-left:2px dashed var(--line);margin-left:8px}
+  .tl{text-align:left;padding:8px 0 8px 18px;min-width:0}
+  .tl b{font-size:1.4rem;display:inline;margin-right:8px}
+  .tl + .tl::before{display:none}
+  .demand{padding:16px 16px 16px 60px}
+  .demand::before{left:14px;top:16px;width:32px;height:32px;font-size:1rem}
+  .demand .meta{flex-direction:column;gap:6px}
+  .cities{grid-template-columns:1fr 1fr;gap:10px}
+  .city{padding:14px}
+  .city .res{font-size:1.15rem}
+  .city p{font-size:.85rem}
+  .choices{gap:10px;margin:18px 0}
+  .choice{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;padding:14px 16px}
+  .choice .ico{grid-row:1 / span 2;align-self:center;font-size:1.6rem}
+  .choice b{margin:0;font-size:1.05rem}
+  .panel{padding:18px}
+  .grid3{grid-template-columns:1fr}
+  .share .btn{width:100%;justify-content:center}
+  .draft{position:static;display:block;border-radius:0;text-align:center;font-size:.7rem;padding:4px;opacity:1}
+  footer{padding:40px 0}
+}
+@media (max-width:350px){
+  .hero h1{font-size:2rem}
+  .cities{grid-template-columns:1fr}
+  nav.top b{font-size:.92rem}
+}
+</style>
+</head>
+<body>
+
+<div class="draft" title="Stran ni objavljena na spletu">OSNUTEK · ni objavljeno</div>
+
+<nav class="top" aria-label="Glavna navigacija">
+  <div class="wrap">
+    <b>Dihamo, kar kurimo</b>
+    <ul>
+      <li><a href="#telo">Zdravje</a></li>
+      <li><a href="#dokazi">Dokazi</a></li>
+      <li><a href="#zahteve">Zahteve</a></li>
+      <li><a href="#mesta">Drugje deluje</a></li>
+      <li><a class="cta" href="#korak">Ukrepaj</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Preklopi svetlo ali temno temo">◐</button>
+  </div>
+</nav>
+
+<div class="now" id="now" aria-live="polite">
+  <div class="wrap">
+    <span class="lbl">Zrak v Novi Gorici zdaj</span>
+    <span class="pill" id="nowPill">…</span>
+    <span class="val" id="nowVal"></span>
+    <span class="meta" id="nowMeta">Nalagam meritve ARSO …</span>
+    <button class="hist-btn" id="histBtn" type="button" aria-expanded="false" aria-controls="hist">Pregled kurilne sezone ▾</button>
+  </div>
+</div>
+<div class="hist" id="hist">
+  <div class="wrap">
+    <h2>Kurilna sezona, dan za dnem</h2>
+    <p class="src" style="margin:0">Dnevno povprečje PM2,5 na postaji ARSO NG Grčna. Vsak kvadratek je en dan. Pomakni miško ali tapni za vrednost.</p>
+    <div class="seasons" id="seasons" role="group" aria-label="Izberi sezono"></div>
+    <div class="hsum" id="hsum"></div>
+    <div class="cal" id="cal"></div>
+    <div class="tip" id="tip"></div>
+    <div class="legend">
+      <span><i style="background:#2f7d4f"></i>do 15 (priporočilo SZO)</span>
+      <span><i style="background:#b8901a"></i>15–25</span>
+      <span><i style="background:#c8321e"></i>25–50 (nad mejo EU 2030)</span>
+      <span><i style="background:#7d1f3d"></i>nad 50</span>
+      <span><i style="background:#262b30"></i>ni podatka</span>
+    </div>
+    <p class="src" id="histSrc" style="margin-top:10px"></p>
+  </div>
+</div>
+
+<!-- 1. ŠOK -->
+<header class="hero">
+  <canvas id="smoke" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">Nova Gorica · vsako zimo</div>
+    <h1>Pozimi vdihavamo <span class="el">arzen</span> in <span class="el">krom</span>.</h1>
+    <p class="lead">Univerza v Novi Gorici jih je našla v delcih, ki jih dihamo. Prihajajo iz dima, ko gori barvan in impregniran les. Delci v našem zraku so po škodljivosti za telo med najhujšimi v Evropi.</p>
+
+    <div class="figs">
+      <div class="fig">
+        <div class="n" data-count="1034">1.034</div>
+        <div class="t">ljudi v Sloveniji je v enem letu umrlo prezgodaj zaradi drobnih delcev PM2,5.</div>
+        <div class="s">EEA, leto 2023, cela Slovenija · <a href="https://www.nova-gorica.si/sl/novice/onesnazenost-zraka-v-novi-gorici-najvecji-vir-delcev-pm2-5-so-individualna-kurisca-na-les/" target="_blank" rel="noopener">vir</a></div>
+      </div>
+      <div class="fig">
+        <div class="n">~15</div>
+        <div class="t">od teh bi lahko bilo iz naše občine, vsako leto.</div>
+        <div class="s">Groba ocena po deležu prebivalcev (MONG ≈ 1,5 % Slovenije) <span class="assume" title="To ni izmerjena številka. 1.034 × delež prebivalcev MONG v Sloveniji. Ker je zrak v Novi Gorici slabši od povprečja, je ocena verjetno prej prenizka kot previsoka. Pred objavo prosimo NIJZ za lokalno oceno.">ocena</span></div>
+      </div>
+      <div class="fig">
+        <div class="n">15 let</div>
+        <div class="t">vemo, da je glavni krivec dim iz kurišč. ARSO je to izmeril že pozimi 2009/10.</div>
+        <div class="s"><a href="https://www.arso.gov.si/zrak/kakovost%20zraka/poro%C4%8Dila%20in%20publikacije/ViriNovaGorica.pdf" target="_blank" rel="noopener">ARSO, 2011</a></div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn red" href="#telo">Kaj to dela mojemu telesu? ↓</a>
+      <a class="btn ghost" href="#zahteve">Kaj zahtevamo od občine</a>
+    </div>
+  </div>
+  <div class="scrollhint" aria-hidden="true">pomakni se navzdol</div>
+</header>
+
+<!-- 2. TELO -->
+<section id="telo">
+  <div class="wrap">
+    <div class="eyebrow">Kaj dim naredi tvojemu telesu</div>
+    <h2>Delci so tako drobni, da iz pljuč preidejo v kri.</h2>
+    <p class="lead">Delec PM2,5 je približno 30-krat tanjši od človeškega lasu. Nos in grlo ga ne ustavita. Ko je enkrat v krvi, ga kri raznese po celem telesu.</p>
+
+    <div class="body-grid">
+      <div class="body-svg" aria-hidden="true">
+        <svg viewBox="0 0 200 420">
+          <circle cx="100" cy="46" r="34" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+          <path d="M60 92 Q100 80 140 92 L150 250 Q100 262 50 250 Z" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+          <path d="M60 96 L28 220 M140 96 L172 220 M72 252 L66 400 M128 252 L134 400" stroke="currentColor" stroke-opacity=".25" stroke-width="10" stroke-linecap="round"/>
+          <ellipse class="organ" data-o="brain" cx="100" cy="40" rx="22" ry="16"/>
+          <ellipse class="organ" data-o="lungs" cx="82" cy="140" rx="16" ry="32"/>
+          <ellipse class="organ" data-o="lungs" cx="118" cy="140" rx="16" ry="32"/>
+          <path class="organ" data-o="heart" d="M104 150 c6-10 22-6 18 6 c-3 9-18 18-18 18 s-15-9-18-18 c-4-12 12-16 18-6z"/>
+          <circle class="organ" data-o="blood" cx="100" cy="210" r="9"/>
+        </svg>
+      </div>
+      <div class="harms">
+        <div class="harm" tabindex="0" data-o="heart"><div class="ico">❤️</div><div><h3>Srčni infarkt</h3><p>Delci v krvi vnamejo žile in zgostijo kri. Onesnažen zrak je eden glavnih vzrokov za bolezni srca.</p></div></div>
+        <div class="harm" tabindex="0" data-o="brain"><div class="ico">🧠</div><div><h3>Možganska kap</h3><p>Isti mehanizem v žilah, ki vodijo do možganov.</p></div></div>
+        <div class="harm" tabindex="0" data-o="lungs"><div class="ico">🫁</div><div><h3>Pljučni rak in kronična pljučna bolezen</h3><p>Svetovna zdravstvena organizacija onesnažen zunanji zrak uvršča med vzroke pljučnega raka.</p></div></div>
+        <div class="harm" tabindex="0" data-o="lungs"><div class="ico">🧒</div><div><h3>Astma in okužbe dihal pri otrocih</h3><p>Otroci dihajo hitreje in imajo pljuča še v razvoju, zato vdihnejo več delcev na kilogram telesa.</p></div></div>
+        <div class="harm" tabindex="0" data-o="blood"><div class="ico">☠️</div><div><h3>Strupene kovine</h3><p>Ko gori barvan ali impregniran les, se v dim sprostijo kovine. V Novi Gorici so v delcih našli arzen, baker in krom.</p></div></div>
+        <p class="src">Viri: <a href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health" target="_blank" rel="noopener">Svetovna zdravstvena organizacija</a> (srce, kap, rak, pljuča, otroci), <a href="https://www.nova-gorica.si/sl/novice/onesnazenost-zraka-v-novi-gorici-najvecji-vir-delcev-pm2-5-so-individualna-kurisca-na-les/" target="_blank" rel="noopener">UNG in MONG, 2026</a> (kovine, škodljivost delcev).</p>
+      </div>
+    </div>
+
+    <div class="proof">
+      <div class="big">−23 %</div>
+      <div>
+        <p><b>Dokaz, da dim ubija:</b> ko je mesto Launceston v Avstraliji, kotlina podobne velikosti kot Nova Gorica, zmanjšalo kurjenje na drva, je med moškimi umrlo 23 % manj ljudi zaradi bolezni dihal in 18 % manj zaradi bolezni srca in ožilja.</p>
+        <p class="src">Vir: <a href="https://menzies.utas.edu.au/news-and-events/media-releases/2013/reduction-in-air-pollution-from-wood-heaters-associated-with-reduced-risk-of-death" target="_blank" rel="noopener" style="color:inherit">Menzies Institute, 2013</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. DOKAZI -->
+<section id="dokazi">
+  <div class="wrap">
+    <div class="eyebrow">Dokazi</div>
+    <h2>Izmerjeno dvakrat. Isti krivec.</h2>
+    <p class="lead">Dve neodvisni raziskavi v razmaku 15 let sta prišli do istega sklepa: pozimi naš zrak najbolj onesnaži dim iz kurišč na les.</p>
+
+    <div class="evid">
+      <article class="card hot">
+        <h3><span class="yr">2023/24</span> · Univerza v Novi Gorici</h3>
+        <ul>
+          <li><b>Največji vir PM2,5 pozimi so individualna kurišča na les</b>, tudi ob dnevih z najvišjimi koncentracijami.</li>
+          <li>Oksidacijski potencial delcev, ki pove, koliko škodijo celicam, je <b>med najvišjimi v Evropi</b>.</li>
+          <li>Arzen, baker in krom kažejo na kurjenje barvanega in impregniranega lesa.</li>
+          <li>Promet k masi delcev ne prispeva veliko, a obraba zavor poveča njihovo škodljivost.</li>
+        </ul>
+        <p class="src">Meritve od novembra 2023 do junija 2024, po naročilu MONG. <a href="https://www.nova-gorica.si/sl/novice/onesnazenost-zraka-v-novi-gorici-najvecji-vir-delcev-pm2-5-so-individualna-kurisca-na-les/" target="_blank" rel="noopener">Novica MONG, 18. 11. 2026</a>. Deleži virov v odstotkih še niso javni.</p>
+      </article>
+      <article class="card">
+        <h3><span class="yr">2009/10</span> · ARSO</h3>
+        <p class="note" style="margin:0">Viri delcev PM10 pozimi, Vojkova cesta</p>
+        <div class="bars" id="bars"></div>
+        <p class="note">Dnevna mejna vrednost je bila v eni zimi presežena 15 dni.</p>
+        <p class="src"><a href="https://www.arso.gov.si/zrak/kakovost%20zraka/poro%C4%8Dila%20in%20publikacije/ViriNovaGorica.pdf" target="_blank" rel="noopener">ARSO, Opredelitev virov delcev PM10 v Novi Gorici (2011)</a>. Večji delci (PM10), zato ni neposredno primerljivo z novo raziskavo.</p>
+      </article>
+    </div>
+
+    <div class="timeline" aria-label="Časovnica">
+      <div class="tl"><b>2010</b><span>ARSO: glavni vir je kurjenje lesa</span></div>
+      <div class="tl"><b>2024</b><span>UNG: glavni vir je še vedno kurjenje lesa</span></div>
+      <div class="tl"><b>2030</b><span>Nove strožje meje EU. Po projekcijah UNG jih bomo presegali.</span></div>
+    </div>
+
+    <div class="warn">
+      <b>Kaj to pomeni:</b> v 15 letih se ni dovolj spremenilo. Občina sama piše, da ukrepi posameznih gospodinjstev ne bodo dovolj, in da bi država zaradi preseganja mej lahko dobila postopek pred EU. Potrebni so sistemski ukrepi.
+    </div>
+  </div>
+</section>
+
+<!-- 4. ZAHTEVE -->
+<section id="zahteve">
+  <div class="wrap">
+    <div class="eyebrow">Kaj zahtevamo</div>
+    <h2>Šest ukrepov, ki so drugje že delovali</h2>
+    <p class="lead">Ne izmišljujemo si novih rešitev. Vsak ukrep je preizkušen v mestu, ki je imelo enak problem, in ima izmerjen rezultat. Pri vsakem piše, kdo ga lahko sprejme.</p>
+
+    <div class="demands">
+      <article class="demand">
+        <h3>Načrt za kakovost zraka za Novo Gorico</h3>
+        <p>Pravno zavezujoč načrt z roki in odgovornimi, kot ga že imajo Ljubljana, Maribor, Celje, Kranj, Novo mesto in Murska Sobota. V njem naj bodo ukrepi spodaj.</p>
+        <div class="meta"><span><b>Zgled:</b> <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2014-01-0958/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-ljubljana" target="_blank" rel="noopener">Ljubljana, 2014</a></span><span><span class="who drz">Sprejme vlada</span> <span class="who obc">občina ga zahteva in sodeluje</span></span></div>
+      </article>
+      <article class="demand">
+        <h3>Prepoved kurjenja ob dnevih s smogom</h3>
+        <p>Ko so napovedani prekomerni delci, kurjenje lesa ni dovoljeno za gospodinjstva, ki imajo drugo ogrevanje. Kdor nima drugega, je izvzet.</p>
+        <div class="meta"><span><b>Zgled:</b> <a href="https://montreal.ca/en/articles/heating-wood-law-to-improve-air-quality-14544" target="_blank" rel="noopener">Montreal</a></span><span><b>Rezultat:</b> dni zimskega smoga s 27 na 2</span><span class="who drz">Potrebna pravna podlaga, npr. v načrtu za kakovost zraka</span></div>
+      </article>
+      <article class="demand">
+        <h3>Rok za zamenjavo starih peči in konec odprtih kaminov</h3>
+        <p>Peči, starejše od določenega leta, imajo rok uporabe, do katerega jih je treba zamenjati. Odprti kamini kot ogrevanje niso več dovoljeni.</p>
+        <div class="meta"><span><b>Zgled:</b> <a href="https://www.ecan.govt.nz/get-involved/news-and-events/2025/cleaner-air-for-waitaha-canterbury-celebrating-our-regions-progress-towards-clear-air" target="_blank" rel="noopener">Christchurch</a></span><span><b>Rezultat:</b> slabih dni z 50–60 na manj kot 10 na leto</span><span class="who drz">Potrebna pravna podlaga, npr. v načrtu za kakovost zraka</span></div>
+      </article>
+      <article class="demand">
+        <h3>Nadzor nad kurjenjem odpadnega in barvanega lesa</h3>
+        <p>Kurjenje odpadkov je že danes prepovedano, a nihče ne preverja. Zahtevamo redne preglede in možnost prijave dimečih dimnikov.</p>
+        <div class="meta"><span><b>Zgled:</b> <a href="https://ieep.eu/publications/anti-smog-resolution-banning-solid-fuels-for-heating-krakow-case-study/" target="_blank" rel="noopener">Krakov</a> (mestni redarji), Christchurch (prijave)</span><span><span class="who obc">Občina</span> <span class="who drz">inšpekcija</span></span><span class="assume" title="Pristojnosti občinskega redarstva za nadzor kurjenja moramo pred objavo preveriti.">preveriti</span></div>
+      </article>
+      <article class="demand">
+        <h3>Daljinsko ogrevanje ima prednost pred drvmi</h3>
+        <p>Širitev daljinskega ogrevanja in priklopov nanj, na območjih z omrežjem pa prednost pred kurjenjem trdnih goriv.</p>
+        <div class="meta"><span><b>Zgled:</b> <a href="https://www.umweltservice.graz.at/infos/luft/A23_028979_2013_0120_Evaluierung_Massnahmenplan_Luft_GR-Bericht_Anhang_0804_2021fa.pdf" target="_blank" rel="noopener">Gradec</a>, <a href="https://pmis.ijs.si/wp-content/uploads/2025/06/Nina-Miklavcic_KAKOVOST-ZRAKA-V-LJUBLJANI.pdf" target="_blank" rel="noopener">Ljubljana</a></span><span><b>Rezultat:</b> Gradec 2019 prvič brez presežene meje PM10, Ljubljana okoli 80 % gospodinjstev na daljinskem</span><span class="who obc">Občina</span></div>
+      </article>
+      <article class="demand">
+        <h3>Občinska doplačila do 100 % za tiste, ki si menjave ne morejo privoščiti</h3>
+        <p>Mnogi kurijo na drva, ker je najceneje. Občina naj doplača razliko do Eko sklada in pomaga pri vlogi, da prepovedi ne zadenejo najrevnejših.</p>
+        <div class="meta"><span><b>Zgled:</b> Krakov (do 100 %), Gradec (30–100 % glede na dohodek)</span><span><b>Rezultat:</b> v Krakovu več kot 25.000 zamenjanih peči, PM2,5 s 37 na 17 µg/m³</span><span class="who obc">Občina</span></div>
+      </article>
+    </div>
+    <p class="src" style="margin-top:14px">Načrte za kakovost zraka v Sloveniji izdaja vlada z odlokom (zgledi: <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2682/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-maribor" target="_blank" rel="noopener">Maribor</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2681/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-celje" target="_blank" rel="noopener">Celje</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2683/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-kranj" target="_blank" rel="noopener">Kranj</a>). Za Novo Gorico takega odloka nismo našli. Popolna prepoved trdnih goriv v Krakovu je bila sklep regionalne skupščine, ne mesta.</p>
+  </div>
+</section>
+
+<!-- 5. MESTA -->
+<section id="mesta">
+  <div class="wrap">
+    <div class="eyebrow">Drugje deluje</div>
+    <h2>Ni nujno, da je tako</h2>
+    <div class="cities">
+      <article class="city"><div class="where">Poljska</div><h3>Krakov</h3><div class="res">PM2,5 −54 %</div><p>S 37 na 17 µg/m³ (2013–2024). Začeli so starši in zdravniki.</p><p class="src"><a href="https://ieep.eu/publications/anti-smog-resolution-banning-solid-fuels-for-heating-krakow-case-study/" target="_blank" rel="noopener">IEEP</a></p></article>
+      <article class="city"><div class="where">Avstralija</div><h3>Launceston</h3><div class="res">Zimski delci −40 %</div><p>Peči na drva v 30 % namesto 66 % domov.</p><p class="src"><a href="https://menzies.utas.edu.au/news-and-events/media-releases/2013/reduction-in-air-pollution-from-wood-heaters-associated-with-reduced-risk-of-death" target="_blank" rel="noopener">Menzies Institute</a></p></article>
+      <article class="city"><div class="where">Nova Zelandija</div><h3>Christchurch</h3><div class="res">50–60 → &lt;10</div><p>dni s preseženo mejo PM10 na leto.</p><p class="src"><a href="https://www.ecan.govt.nz/get-involved/news-and-events/2025/cleaner-air-for-waitaha-canterbury-celebrating-our-regions-progress-towards-clear-air" target="_blank" rel="noopener">Environment Canterbury</a></p></article>
+      <article class="city"><div class="where">Kanada</div><h3>Montreal</h3><div class="res">27 → 2</div><p>dni zimskega smoga (2008–2018).</p><p class="src"><a href="https://montreal.ca/en/articles/heating-wood-law-to-improve-air-quality-14544" target="_blank" rel="noopener">Mesto Montreal</a></p></article>
+      <article class="city"><div class="where">Avstrija</div><h3>Gradec</h3><div class="res">0 dni</div><p>nad mejo PM10 v letu 2019, prvič doslej.</p><p class="src"><a href="https://www.umweltservice.graz.at/infos/luft/A23_028979_2013_0120_Evaluierung_Massnahmenplan_Luft_GR-Bericht_Anhang_0804_2021fa.pdf" target="_blank" rel="noopener">Mesto Gradec</a></p></article>
+      <article class="city"><div class="where">Slovenija</div><h3>Ljubljana</h3><div class="res">~80 %</div><p>gospodinjstev na daljinskem ogrevanju, načrt za zrak od 2014.</p><p class="src"><a href="https://pmis.ijs.si/wp-content/uploads/2025/06/Nina-Miklavcic_KAKOVOST-ZRAKA-V-LJUBLJANI.pdf" target="_blank" rel="noopener">MOL, 2025</a></p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. KORAK -->
+<section id="korak">
+  <div class="wrap">
+    <div class="eyebrow">Ukrepaj</div>
+    <h2>Kaj lahko narediš ti, že to zimo</h2>
+    <p class="lead">Izberi, kar velja zate.</p>
+    <div class="choices">
+      <button class="choice" type="button" aria-expanded="false" aria-controls="p-pomagam" data-panel="p-pomagam">
+        <span class="ico" aria-hidden="true">📣</span><b>Podpri zahteve</b><span>Deli stran in pritisni na občino</span>
+      </button>
+      <button class="choice" type="button" aria-expanded="false" aria-controls="p-kurim" data-panel="p-kurim">
+        <span class="ico" aria-hidden="true">🔥</span><b>Kurim na drva</b><span>Kako kuriti z manj dima</span>
+      </button>
+      <button class="choice" type="button" aria-expanded="false" aria-controls="p-pec" data-panel="p-pec">
+        <span class="ico" aria-hidden="true">🔧</span><b>Rad bi zamenjal peč</b><span>Subvencije in brezplačno svetovanje</span>
+      </button>
+    </div>
+
+    <div class="panel" id="p-pomagam" role="region" aria-label="Podpri zahteve">
+      <h3>Podpri zahteve občini <span class="assume" title="Podpisovanje in števec podpornikov še ne delujeta. Zaženeta se ob objavi strani.">osnutek</span></h3>
+      <p>Več ljudi kot podpre, težje je občini reči ne. V Krakovu je 96 % od 4.800 mnenj v javni obravnavi podprlo prepoved in ta je obveljala.</p>
+      <form class="signup" id="signup" novalidate>
+        <label for="em">Tvoj e-naslov</label>
+        <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="ime@primer.si" required>
+        <label class="chk"><input type="checkbox" id="c1" required> Podpiram zahteve občini in soglašam, da se moj e-naslov hrani samo za štetje podpore in predajo pobude občini. E-naslov ne bo objavljen, niti uporabljen za drugo pošto.</label>
+        <button class="btn red" type="submit">Podpiram</button>
+        <p class="note" id="signupMsg" aria-live="polite">Osnutek: obrazec še ne shranjuje podatkov.</p>
+      </form>
+      <h3 style="margin-top:22px">Sledi opozorilom o slabem zraku</h3>
+      <p>Vsak dan, ko je zrak v Novi Gorici slab, objavimo opozorilo z izmerjeno vrednostjo na Facebooku in Instagramu.</p>
+      <p class="social"><a class="btn dark" href="#" aria-disabled="true" title="Povezava bo dodana, ko bo stran ustvarjena">Facebook</a> <a class="btn dark" href="#" aria-disabled="true" title="Povezava bo dodana, ko bo profil ustvarjen">Instagram</a> <span class="assume" title="Facebook stran in Instagram profil še ne obstajata.">osnutek</span></p>
+      <h3 style="margin-top:22px">Pošlji naprej</h3>
+      <div class="share">
+        <textarea id="shareText" rows="3" readonly>Ste vedeli, da pozimi v Novi Gorici vdihavamo arzen in krom iz dima? Delci pri nas so med najškodljivejšimi v Evropi. Poglejte dokaze in kaj lahko naredimo: [povezava]</textarea>
+        <button class="btn dark" type="button" id="copyBtn">Kopiraj</button>
+      </div>
+      <p class="note" id="copyMsg" aria-live="polite"></p>
+    </div>
+
+    <div class="panel" id="p-kurim" role="region" aria-label="Pravilno kurjenje">
+      <h3>Če kuriš, kuri tako</h3>
+      <ol class="steps">
+        <li><b>Samo suh, naraven les</b> z vlažnostjo pod 20 %.</li>
+        <li><b>Nikoli</b> lakiranega, barvanega ali impregniranega lesa, ivernih plošč, plastike ali odpadkov. Iz njih prihajajo arzen in krom.</li>
+        <li><b>Prižigaj od zgoraj</b>, če naprava to omogoča.</li>
+        <li><b>Dovolj zraka</b>, ogenj naj ne tli.</li>
+        <li><b>Redno čisti</b> peč in dimnik, staro napravo zamenjaj.</li>
+      </ol>
+      <p class="src">Priporočila: <a href="https://www.nova-gorica.si/sl/novice/onesnazenost-zraka-v-novi-gorici-najvecji-vir-delcev-pm2-5-so-individualna-kurisca-na-les/" target="_blank" rel="noopener">UNG in MONG, 2026</a></p>
+    </div>
+
+    <div class="panel" id="p-pec" role="region" aria-label="Menjava peči">
+      <h3>Pomoč pri menjavi ogrevanja</h3>
+      <div class="grid3">
+        <div class="card"><div class="stat">do 50 %</div><p>krije Eko sklad (biomasni kotel do 5.000 €, toplotna črpalka do 4.500 € ali 8.000 €).</p></div>
+        <div class="card"><div class="stat">do 100 %</div><p>za socialno ogrožena gospodinjstva.</p></div>
+        <div class="card"><div class="stat">0 €</div><p>stane svetovanje ENSVET pri izbiri naprave in vlogi.</p></div>
+      </div>
+      <p><a class="btn red" href="https://www.ekosklad.si/" target="_blank" rel="noopener">Eko sklad ↗</a> &nbsp; <a class="btn dark" href="https://www.golea.si/kt-ove/" target="_blank" rel="noopener">GOLEA ↗</a></p>
+      <p class="src">Zneski: <a href="https://www.gov.si/novice/2026-10-01-za-cistejsi-zrak-pozimi-lahko-najvec-naredimo-s-pravilnim-kurjenjem-in-zamenjavo-starih-naprav/" target="_blank" rel="noopener">Vlada RS, 1. 10. 2026</a>. Pogoji se spreminjajo, preveri jih na Eko skladu.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="viri">
+  <div class="wrap">
+    <h2>Viri</h2>
+    <ol>
+      <li><a href="https://www.nova-gorica.si/sl/novice/onesnazenost-zraka-v-novi-gorici-najvecji-vir-delcev-pm2-5-so-individualna-kurisca-na-les/" target="_blank" rel="noopener">MONG in UNG: Onesnaženost zraka v Novi Gorici (18. 11. 2026)</a></li>
+      <li><a href="https://www.arso.gov.si/zrak/kakovost%20zraka/poro%C4%8Dila%20in%20publikacije/ViriNovaGorica.pdf" target="_blank" rel="noopener">ARSO: Opredelitev virov delcev PM10 v Novi Gorici (2011)</a></li>
+      <li><a href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health" target="_blank" rel="noopener">SZO: Ambient (outdoor) air quality and health</a></li>
+      <li><a href="https://menzies.utas.edu.au/news-and-events/media-releases/2013/reduction-in-air-pollution-from-wood-heaters-associated-with-reduced-risk-of-death" target="_blank" rel="noopener">Menzies Institute: Launceston (2013)</a></li>
+      <li><a href="https://ieep.eu/publications/anti-smog-resolution-banning-solid-fuels-for-heating-krakow-case-study/" target="_blank" rel="noopener">IEEP: Krakov, prepoved trdnih goriv</a></li>
+      <li><a href="https://www.ecan.govt.nz/get-involved/news-and-events/2025/cleaner-air-for-waitaha-canterbury-celebrating-our-regions-progress-towards-clear-air" target="_blank" rel="noopener">Environment Canterbury: Christchurch (2025)</a></li>
+      <li><a href="https://montreal.ca/en/articles/heating-wood-law-to-improve-air-quality-14544" target="_blank" rel="noopener">Mesto Montreal: odlok o kurjenju lesa</a></li>
+      <li><a href="https://www.umweltservice.graz.at/infos/luft/A23_028979_2013_0120_Evaluierung_Massnahmenplan_Luft_GR-Bericht_Anhang_0804_2021fa.pdf" target="_blank" rel="noopener">Mesto Gradec: evalvacija načrta za zrak (2021)</a></li>
+      <li><a href="https://pmis.ijs.si/wp-content/uploads/2025/06/Nina-Miklavcic_KAKOVOST-ZRAKA-V-LJUBLJANI.pdf" target="_blank" rel="noopener">MOL: Kakovost zraka v Ljubljani (2025)</a></li>
+      <li><a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2014-01-0958/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-ljubljana" target="_blank" rel="noopener">Uradni list: Odlok o načrtu za kakovost zraka na območju MOL (2014)</a></li>
+      <li><a href="https://www.gov.si/novice/2026-10-01-za-cistejsi-zrak-pozimi-lahko-najvec-naredimo-s-pravilnim-kurjenjem-in-zamenjavo-starih-naprav/" target="_blank" rel="noopener">Vlada RS: Za čistejši zrak pozimi (1. 10. 2026)</a></li>
+    </ol>
+    <div class="assumptions">
+      <b style="color:#fff">Predpostavke in omejitve osnutka</b>
+      <ul>
+        <li>»~15 smrti v naši občini« je groba ocena (1.034 × delež prebivalcev MONG, približno 32.000 od 2,1 milijona). Ni izmerjena. Pred objavo prosimo NIJZ za lokalno številko ali oceno umaknemo.</li>
+        <li>Novica MONG ne navaja koncentracij ali deležev virov za raziskavo UNG. Ko dobimo polno poročilo, dodamo graf.</li>
+        <li>Kdo lahko sprejme posamezen ukrep je naša presoja. Besedila ljubljanskega odloka nismo mogli prebrati v celoti, pristojnosti redarstva pa še nismo preverili.</li>
+        <li>Številke drugih mest so povzete po navedenih virih in jih pred objavo še enkrat preverimo.</li>
+        <li>Trenutno stanje zraka bere zadnjo urno meritev ARSO (postaja NG Grčna). Ko je zbranih vsaj 18 ur, prikažemo povprečje zadnjih 24 ur. Barve sledijo priporočilu SZO (15) in dnevni meji EU za 2030 (25), ki veljata za dnevna povprečja.</li>
+        <li>Obrazec za podporo je samo osnutek in ne shranjuje ničesar. Facebook stran in Instagram profil še ne obstajata. Stran ni objavljena na spletu.</li>
+      </ul>
+    </div>
+    <p class="note" style="color:#aab2b8">Dihamo, kar kurimo · delovno ime kampanje · osnutek, november 2026</p>
+  </div>
+</footer>
+
+<script src="data/sezona.js"></script>
+<script>
+(function(){
+  var root=document.documentElement, tb=document.getElementById('themeBtn');
+  try{var t=localStorage.getItem('theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
+  tb.addEventListener('click',function(){
+    var dark = root.getAttribute('data-theme')==='dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    var n = dark?'light':'dark'; root.setAttribute('data-theme',n);
+    try{localStorage.setItem('theme',n);}catch(e){}
+  });
+
+  // organi
+  var organs=document.querySelectorAll('.organ');
+  function light(o){organs.forEach(function(e){e.classList.toggle('on', e.dataset.o===o);});}
+  document.querySelectorAll('.harm').forEach(function(h){
+    h.addEventListener('mouseenter',function(){light(h.dataset.o);});
+    h.addEventListener('focus',function(){light(h.dataset.o);});
+  });
+  var cyc=['heart','brain','lungs','blood'], ci=0, auto=setInterval(function(){light(cyc[ci++%cyc.length]);},1600);
+  document.querySelector('.harms').addEventListener('mouseenter',function(){clearInterval(auto);});
+
+  // graf ARSO
+  var data=[['Kurjenje lesa',29,1],['Promet',20],['Sek. delci in premog',12],['Sekundarni delci',10],['Soljenje cest',8],['Neopredeljeno',21]];
+  var bars=document.getElementById('bars');
+  data.forEach(function(d){
+    var el=document.createElement('div'); el.className='bar'+(d[2]?' hl':'');
+    el.innerHTML='<span>'+d[0]+'</span><div class="track"><div class="fill"></div></div><span class="v">'+d[1]+' %</span>';
+    bars.appendChild(el);
+    el._w=(d[1]/30*100)+'%';
+  });
+  var io=('IntersectionObserver' in window)? new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){bars.querySelectorAll('.bar').forEach(function(b){b.querySelector('.fill').style.width=b._w;});io.disconnect();}});},{threshold:.3}) : null;
+  if(io) io.observe(bars); else bars.querySelectorAll('.bar').forEach(function(b){b.querySelector('.fill').style.width=b._w;});
+
+  // gumbi
+  var choices=document.querySelectorAll('.choice');
+  choices.forEach(function(c){
+    c.addEventListener('click',function(){
+      var open=c.getAttribute('aria-expanded')==='true';
+      choices.forEach(function(o){o.setAttribute('aria-expanded','false');document.getElementById(o.dataset.panel).classList.remove('open');});
+      if(!open){c.setAttribute('aria-expanded','true');var p=document.getElementById(c.dataset.panel);p.classList.add('open');p.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    });
+  });
+
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var i=document.getElementById('shareText'), m=document.getElementById('copyMsg'); i.select(); var ok=false;
+    try{ if(navigator.clipboard){navigator.clipboard.writeText(i.value);ok=true;} else {ok=document.execCommand('copy');} }catch(e){}
+    m.textContent= ok?'Besedilo je kopirano.':'Označi besedilo in ga kopiraj ročno (Ctrl+C).';
+  });
+
+  document.getElementById('signup').addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=document.getElementById('em'), m=document.getElementById('signupMsg');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)){m.textContent='Vpiši veljaven e-naslov.';em.focus();return;}
+    if(!document.getElementById('c1').checked){m.textContent='Za podpis potrdi soglasje.';return;}
+    m.textContent='Hvala. (Osnutek: podatki niso bili shranjeni ali poslani.)';
+  });
+
+  document.querySelectorAll('a[aria-disabled=true]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+
+
+  // ŽIVO STANJE + PREGLED SEZONE
+  var S=window.SEZONA||{dnevi:{},ure:{}}; S.ure=S.ure||{}; S.dnevi=S.dnevi||{};
+  var LV=[{t:'DOBER',max:15},{t:'ZMEREN',max:25},{t:'SLAB',max:50},{t:'ZELO SLAB',max:1e9}];
+  function lvl(v){for(var i=0;i<LV.length;i++) if(v<=LV[i].max) return i; return 3;}
+  function parseK(k){return new Date(k.replace(' ','T')+':00');}
+  function fmt(k){var d=parseK(k);return d.getDate()+'. '+(d.getMonth()+1)+'. ob '+String(d.getHours()).padStart(2,'0')+':00';}
+  function showNow(latestK, latestV){
+    var pill=document.getElementById('nowPill'), val=document.getElementById('nowVal'), meta=document.getElementById('nowMeta');
+    var ure=Object.assign({},S.ure); if(latestK!=null) ure[latestK]=latestV;
+    var keys=Object.keys(ure).sort(); var last=keys[keys.length-1];
+    if(!last){ pill.textContent='ni podatkov'; val.textContent=''; meta.innerHTML='Živi podatki se prikažejo, ko je stran objavljena. Trenutne meritve: <a href="https://www.arso.gov.si/zrak/kakovost%20zraka/podatki/" target="_blank" rel="noopener">ARSO</a>.'; return; }
+    var lt=parseK(last), win=keys.filter(function(k){return lt-parseK(k)<24*36e5;}), avg=null;
+    if(win.length>=18) avg=Math.round(win.reduce(function(a,k){return a+ure[k];},0)/win.length);
+    var basis=avg!=null?avg:ure[last], l=lvl(basis);
+    pill.dataset.l=l; pill.textContent=LV[l].t;
+    val.innerHTML=avg!=null?'<b>'+avg+'</b> µg/m³ PM2,5 · povprečje 24 ur':'<b>'+ure[last]+'</b> µg/m³ PM2,5 · zadnja ura';
+    var stale=(Date.now()-lt)>6*36e5;
+    meta.innerHTML='ARSO, NG Grčna, '+fmt(last)+(avg!=null?' · zadnja ura: '+ure[last]:'')+(stale?' · <b>meritev je starejša od 6 ur</b>':'');
+  }
+  showNow(null,null);
+  fetch('/api/zrak').then(function(r){return r.json();}).then(function(j){ if(j&&j.ok&&j.pm25!=null) showNow(j.do,j.pm25); }).catch(function(){});
+
+  var mNames=['jan','feb','mar','apr','maj','jun','jul','avg','sep','okt','nov','dec'];
+  var MON=[10,11,12,1,2,3];
+  function seasonOf(ds){var y=+ds.slice(0,4), m=+ds.slice(5,7); if(m>=10) return y; if(m<=3) return y-1; return null;}
+  var seasons={}; Object.keys(S.dnevi).forEach(function(d){var s=seasonOf(d); if(s!=null){(seasons[s]=seasons[s]||0); if(S.dnevi[d]!=null) seasons[s]++;}});
+  var now=new Date(), curS=now.getMonth()+1>=10?now.getFullYear():(now.getMonth()+1<=4?now.getFullYear()-1:null);
+  if(curS!=null) seasons[curS]=seasons[curS]||0;
+  var sKeys=Object.keys(seasons).map(Number).sort();
+  var histBtn=document.getElementById('histBtn'), hist=document.getElementById('hist');
+  var m0=now.getMonth()+1, poletje=(m0>=5&&m0<=9);
+  if(poletje || !sKeys.length){ histBtn.style.display='none'; }
+  histBtn.addEventListener('click',function(){var o=histBtn.getAttribute('aria-expanded')==='true';histBtn.setAttribute('aria-expanded',String(!o));hist.classList.toggle('open',!o);histBtn.textContent='Pregled kurilne sezone '+(o?'▾':'▴');});
+  var sBox=document.getElementById('seasons');
+  function draw(sy){
+    sBox.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===sy));});
+    var cal=document.getElementById('cal'); cal.innerHTML=''; var n=0,over=0,over15=0,worst=null,worstD=null;
+    MON.forEach(function(m){
+      var y=m>=10?sy:sy+1, dim=new Date(y,m,0).getDate(), first=(new Date(y,m-1,1).getDay()+6)%7;
+      var box=document.createElement('div'); box.className='mon'; box.innerHTML='<h4>'+mNames[m-1]+' '+y+'</h4>';
+      var g=document.createElement('div'); g.className='days';
+      for(var i=0;i<first;i++){var e=document.createElement('div');e.className='d x';g.appendChild(e);}
+      for(var d=1;d<=dim;d++){
+        var k=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'), v=S.dnevi[k], c=document.createElement('div'); c.className='d';
+        if(v!=null){c.dataset.l=lvl(v); n++; if(v>25) over++; if(v>15) over15++; if(worst==null||v>worst){worst=v;worstD=k;}}
+        c.title=d+'. '+m+'. '+y+': '+(v!=null?v+' µg/m³':'ni podatka'); c.tabIndex=-1;
+        c.addEventListener('mouseenter',function(){document.getElementById('tip').textContent=this.title;});
+        c.addEventListener('click',function(){document.getElementById('tip').textContent=this.title;});
+        g.appendChild(c);
+      }
+      box.appendChild(g); cal.appendChild(box);
+    });
+    var hs=document.getElementById('hsum');
+    hs.innerHTML=n? '<div><b>'+over+'</b><span>dni nad mejo EU 2030 (25)</span></div><div><b>'+over15+'</b><span>dni nad priporočilom SZO (15)</span></div><div><b>'+n+'</b><span>dni z meritvijo</span></div>'+(worst!=null?'<div><b>'+worst+'</b><span>najslabši dan ('+(+worstD.slice(8))+'. '+(+worstD.slice(5,7))+'.)</span></div>':'')
+      : '<div><span>Za to sezono še ni shranjenih dnevnih podatkov. Ko je stran objavljena, se vsak dan doda samodejno.</span></div>';
+    document.getElementById('histSrc').textContent='Vir: ARSO. '+(sy<=2024?'Podatki 2024 niso dokončno potrjeni. Sezoni 2023/24 in 2024/25 sta delni (januar–marec oz. oktober–december 2024).':'Dnevno povprečje izračunamo iz urnih meritev, ko jih je vsaj 18.');
+  }
+  sKeys.forEach(function(sy){var b=document.createElement('button');b.type='button';b.dataset.s=sy;b.textContent=sy+'/'+String(sy+1).slice(2);b.addEventListener('click',function(){draw(sy);});sBox.appendChild(b);});
+  if(sKeys.length){ var def=(curS!=null&&seasons[curS]>0)?curS:sKeys.filter(function(k){return seasons[k]>0;}).pop(); draw(def!=null?def:sKeys[sKeys.length-1]); }
+
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var n=document.querySelector('[data-count]');
+  if(n && !reduce){
+    var target=+n.dataset.count, s=null;
+    (function step(ts){ if(ts){ if(!s) s=ts; var p=Math.min((ts-s)/1600,1), v=Math.round(target*(1-Math.pow(1-p,3)));
+      n.textContent=String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); if(p>=1) return;} requestAnimationFrame(step);})();
+  }
+
+  // gost dim
+  var cv=document.getElementById('smoke'), ctx=cv.getContext('2d'), parts=[];
+  function size(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;}
+  size(); addEventListener('resize',size);
+  if(!reduce){
+    for(var k=0;k<55;k++) parts.push({x:Math.random(),y:Math.random()*1.3,r:80+Math.random()*180,v:.0004+Math.random()*.0007,a:.035+Math.random()*.06});
+    (function draw(){
+      ctx.clearRect(0,0,cv.width,cv.height);
+      parts.forEach(function(p){
+        p.y-=p.v; p.x+=Math.sin(p.y*5)*.0005; if(p.y<-.25){p.y=1.25;p.x=Math.random();}
+        var X=p.x*cv.width, Y=p.y*cv.height, g=ctx.createRadialGradient(X,Y,0,X,Y,p.r);
+        g.addColorStop(0,'rgba(150,150,145,'+p.a+')'); g.addColorStop(1,'rgba(150,150,145,0)');
+        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(X,Y,p.r,0,6.3); ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    })();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "dihamo-kar-kurimo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}
