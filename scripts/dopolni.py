@@ -8,14 +8,19 @@ FILE = 'data/sezona.js'
 PRE = 'window.SEZONA = '
 ARSO = 'https://www.arso.gov.si/zrak/kakovost%20zraka/podatki/amp/e04_t_30.html'
 # najprej sprotni (E2a), nato potrjeni (E1a), da potrjena povprečja prepišejo sprotna
-EEA = ['https://eeadmz1batchservice02.blob.core.windows.net/airquality-p/SI/SPO-SI0038A_06001_101.parquet',
-       'https://eeadmz1batchservice02.blob.core.windows.net/airquality-p-e1a/SI/SPO-SI0038A_06001_101.parquet']
+EEA = ['https://eeadmz1batchservice02.blob.core.windows.net/airquality-p/SI/SPO-SI0034A_06001_101.parquet',
+       'https://eeadmz1batchservice02.blob.core.windows.net/airquality-p-e1a/SI/SPO-SI0034A_06001_101.parquet']
+# SI0034A = NG Grčna (preverjeno: urne vrednosti EEA in ARSO se ujemajo, korelacija 0,999)
 MESECI = (10, 11, 12, 1, 2, 3)
 
 src = open(FILE, encoding='utf8').read()
 data = json.loads(src[src.index(PRE) + len(PRE):].strip().rstrip(';'))
 data.setdefault('maks', {})
 data.setdefault('dnevi', {})
+import os
+if os.environ.get('PONASTAVI'):  # ročni zagon: vse zgradi na novo iz virov
+    data['maks'] = {}; data['dnevi'] = {}
+    print('PONASTAVLJENO: maks in dnevi se zgradita na novo')
 danes = (datetime.now(timezone.utc) + timedelta(hours=1)).date().isoformat()
 
 def get(u):
@@ -37,7 +42,7 @@ def zapisi(mx, cnt, vir):
     n = 0
     for d, v in sorted(mx.items()):
         if cnt[d] < 12 or d >= danes or int(d[5:7]) not in MESECI: continue
-        nova = max(int(round(v)), data['maks'].get(d, 0))
+        nova = int(round(v))  # kasnejši vir (potrjeni EEA) ima prednost
         if data['maks'].get(d) != nova: n += 1
         data['maks'][d] = nova
     print(vir, ': dni', len(mx), 'od', min(mx) if mx else '-', 'do', max(mx) if mx else '-', '| novih/spremenjenih', n)
@@ -74,17 +79,18 @@ try:
             print('EEA napaka', u, e); continue
         print('EEA', u.split('/')[-2], 'vrstic', len(df), 'Start', df['Start'].min(), '..', df['Start'].max(),
               'Validity', df['Validity'].value_counts().to_dict())
-        df = df[(df['Validity'] > 0) & df['Value'].notna() & (df['Value'] >= 0)].copy()
+        df = df[(df['Validity'] > 0) & df['Value'].notna()].copy()
+        df['Value'] = df['Value'].astype(float)
+        df = df[df['Value'] >= 0]
         end = pd.to_datetime(df['End'])
         df['dan'] = (end - pd.Timedelta(minutes=1)).dt.strftime('%Y-%m-%d')
         povprecja(df.groupby('dan')['Value'].mean().to_dict(), df.groupby('dan')['Value'].count().to_dict(), 'EEA ' + u.split('/')[-2])
-        df = df[df['dan'] >= '2026-01-01']
         zapisi(df.groupby('dan')['Value'].max().to_dict(), df.groupby('dan')['Value'].count().to_dict(), 'EEA ' + u.split('/')[-2])
 except ImportError:
     print('pandas ni nameščen, EEA preskočen')
 
 data['maks'] = dict(sorted(data['maks'].items()))
 data['dnevi'] = dict(sorted(data['dnevi'].items()))
-data['vir_maks'] = 'ARSO (urni podatki) in EEA (podatki ARSO), NG Grčna'
+data['vir_maks'] = 'ARSO NG Grčna: urne meritve (zadnjih 30 dni z ARSO, starejše prek evropske baze EEA, točka SI0034A)'
 print('2026 dni:', sorted(k for k in data['maks'] if k >= '2026'))
 open(FILE, 'w', encoding='utf8').write('// Samodejno posodablja skripta scripts/shrani-uro.mjs. Ročno ne urejaj.\n' + PRE + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
