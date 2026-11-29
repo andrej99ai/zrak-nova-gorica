@@ -665,7 +665,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   var MX=(S.maks&&Object.keys(S.maks).length)?S.maks:null, DV=MX||S.dnevi;
   var AV=(S.dnevi&&Object.keys(S.dnevi).length)?S.dnevi:null, MODE=MX?'max':'avg', curSy=null;
   if(!MX){ document.getElementById('histLead').textContent='Dnevno povprečje PM2,5 na postaji ARSO NG Grčna. Vsak kvadratek je en dan. Pomakni miško ali tapni za vrednost.'; }
-  var seasons={}; Object.keys(DV).forEach(function(d){var s=seasonOf(d); if(s!=null){(seasons[s]=seasons[s]||0); if(DV[d]!=null) seasons[s]++;}});
+  var seasons={}; var ALL=Object.assign({},AV||{},MX||{}); Object.keys(ALL).forEach(function(d){var s=seasonOf(d); if(s!=null){(seasons[s]=seasons[s]||0); if(ALL[d]!=null) seasons[s]++;}});
   var now=new Date(), curS=now.getMonth()+1>=10?now.getFullYear():(now.getMonth()+1<=4?now.getFullYear()-1:null);
   if(curS!=null) seasons[curS]=seasons[curS]||0;
   var sKeys=Object.keys(seasons).map(Number).sort();
@@ -696,7 +696,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     });
     var hs=document.getElementById('hsum');
     hs.innerHTML=n? '<div><b>'+over15+'</b><span>'+(MODE==='max'?'dni, ko je vsaj ena urna meritev presegla 15 µg/m³':'dni, ko je povprečje dneva preseglo 15 µg/m³')+'</span></div><div><b>'+Math.round(100*over15/n)+' %</b><span>dni z meritvijo je bilo slabih</span></div><div><b>'+n+'</b><span>dni z meritvijo</span></div>'+(worst!=null?'<div><b>'+worst+'</b><span>'+(MODE==='max'?'najvišja urna meritev':'najslabše dnevno povprečje')+' ('+(+worstD.slice(8))+'. '+(+worstD.slice(5,7))+'.), '+(Math.round(worst/15*10)/10+'').replace('.',',')+'× nad priporočilom</span></div>':'')
-      : '<div><span>Za to sezono še ni shranjenih dnevnih podatkov. Dodajajo se samodejno vsako uro.</span></div>';
+      : '<div><span>'+(sy===curS?'Za to sezono še ni podatkov. Dodajajo se samodejno.':(MODE==='max'?'Za to sezono urne meritve niso javno dostopne. Izberi »Dnevno povprečje (SZO)«.':'Za to sezono dnevna povprečja še niso dodana.'))+'</span></div>';
     document.getElementById('histSrc').textContent=MODE==='max'?'Vir: urne meritve ARSO (za pretekle sezone prek evropske baze EEA). Priporočilo SZO (15 µg/m³) je določeno za 24-urno povprečje; tukaj ga primerjamo z najvišjo urno meritvijo dneva, zato je prikaz strožji od uradnega merila. Dan šteje, če ima vsaj 12 urnih meritev.'+(n&&n<150&&sy!==curS?' Ta sezona je delna (podatki za '+n+' dni).':'')+(sy===curS?' Letošnja sezona se dopolnjuje vsako uro.':''):'Vir: urne meritve ARSO (za pretekle sezone prek evropske baze EEA). Priporočilo SZO (15 µg/m³) velja za 24-urno povprečje, zato je to uradno merilo. Povprečje dneva izračunamo, ko ima dan vsaj 18 urnih meritev.'+(sy===curS?' Letošnja sezona se dopolnjuje vsak dan.':'');
   }
   sKeys.forEach(function(sy){var b=document.createElement('button');b.type='button';b.dataset.s=sy;b.textContent=sy+'/'+String(sy+1).slice(2);b.addEventListener('click',function(){draw(sy);});sBox.appendChild(b);});
