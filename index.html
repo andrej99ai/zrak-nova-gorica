@@ -289,7 +289,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <div class="hist" id="hist">
   <div class="wrap">
     <h2>Kurilna sezona, dan za dnem</h2>
-    <p class="src" style="margin:0">Dnevno povprečje PM2,5 na postaji ARSO NG Grčna. Vsak kvadratek je en dan. Pomakni miško ali tapni za vrednost.</p>
+    <p class="src" style="margin:0" id="histLead">Najvišja urna meritev PM2,5 v dnevu na postaji ARSO NG Grčna. Dan je označen kot slab, če je vsaj ena urna meritev presegla 15 µg/m³. Vsak kvadratek je en dan. Pomakni miško ali tapni za vrednost.</p>
     <div class="seasons" id="seasons" role="group" aria-label="Izberi sezono"></div>
     <div class="hsum" id="hsum"></div>
     <div class="cal" id="cal"></div>
@@ -564,7 +564,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <li>Novica MONG ne navaja koncentracij ali deležev virov za raziskavo UNG. Ko dobimo polno poročilo, dodamo graf.</li>
         <li>Kdo lahko sprejme posamezen ukrep je naša presoja. Besedila ljubljanskega odloka nismo mogli prebrati v celoti, pristojnosti redarstva pa še nismo preverili.</li>
         <li>Številke drugih mest so povzete po navedenih virih in jih pred objavo še enkrat preverimo.</li>
-        <li>Trenutno stanje zraka bere zadnjo urno meritev ARSO (postaja NG Grčna). Ko je zbranih vsaj 18 ur, prikažemo povprečje zadnjih 24 ur. Merilo je priporočilo Svetovne zdravstvene organizacije za dnevno povprečje PM2,5 (15 µg/m³), ki je strožje od zakonskih mej EU (dnevna meja od leta 2030: 25 µg/m³). »Dober« pomeni, da je zrak v mejah tega priporočila; vse nad tem prikažemo kot slabo.</li>
+        <li>Trenutno stanje zraka bere urne meritve ARSO (postaja NG Grčna). Prikazujemo dneve z izmerjenim slabim zrakom: dan je slab, če je vsaj ena urna meritev PM2,5 presegla 15 µg/m³. Ta vrednost je priporočilo Svetovne zdravstvene organizacije, ki je sicer določeno za 24-urno povprečje, zato je naš prikaz strožji od uradnega merila in od zakonskih mej EU (dnevna meja od leta 2030: 25 µg/m³ kot povprečje).</li>
         <li>Obrazec za podporo je samo osnutek in ne shranjuje ničesar. Facebook stran in Instagram profil še ne obstajata. Stran ni objavljena na spletu.</li>
       </ul>
     </div>
@@ -637,19 +637,20 @@ a,button{-webkit-tap-highlight-color:transparent}
   var LV=[{t:'DOBER',max:15},{t:'SLAB',max:30},{t:'ZELO SLAB',max:45},{t:'IZJEMNO SLAB',max:1e9}];
   function lvl(v){for(var i=0;i<LV.length;i++) if(v<=LV[i].max) return i; return 3;}
   function parseK(k){return new Date(k.replace(' ','T')+':00');}
+  function dayOf(k){var p=k.split(' '); if(p[1]==='00:00'){var t=new Date(p[0]+'T12:00:00Z'); t.setUTCDate(t.getUTCDate()-1); return t.toISOString().slice(0,10);} return p[0];}
   function fmt(k){var d=parseK(k);return d.getDate()+'. '+(d.getMonth()+1)+'. ob '+String(d.getHours()).padStart(2,'0')+':00';}
   function showNow(latestK, latestV){
     var pill=document.getElementById('nowPill'), val=document.getElementById('nowVal'), meta=document.getElementById('nowMeta');
     var ure=Object.assign({},S.ure); if(latestK!=null) ure[latestK]=latestV;
     var keys=Object.keys(ure).sort(); var last=keys[keys.length-1];
     if(!last){ pill.textContent='ni podatkov'; val.textContent=''; meta.innerHTML='Živi podatki se prikažejo, ko je stran objavljena. Trenutne meritve: <a href="https://www.arso.gov.si/zrak/kakovost%20zraka/podatki/" target="_blank" rel="noopener">ARSO</a>.'; return; }
-    var lt=parseK(last), win=keys.filter(function(k){return lt-parseK(k)<24*36e5;}), avg=null;
-    if(win.length>=18) avg=Math.round(win.reduce(function(a,k){return a+ure[k];},0)/win.length);
-    var basis=avg!=null?avg:ure[last], l=lvl(basis);
+    var lt=parseK(last), danes=dayOf(last), mx=null;
+    keys.forEach(function(k){ if(dayOf(k)===danes && (mx==null||ure[k]>mx)) mx=ure[k]; });
+    var l=lvl(mx);
     pill.dataset.l=l; pill.textContent=LV[l].t;
-    val.innerHTML=avg!=null?'<b>'+avg+'</b> µg/m³ PM2,5 · povprečje 24 ur':'<b>'+ure[last]+'</b> µg/m³ PM2,5 · zadnja ura';
+    val.innerHTML='<b>'+ure[last]+'</b> µg/m³ PM2,5 · zadnja ura'+(mx>ure[last]?' · danes najvišja <b>'+mx+'</b>':'');
     var stale=(Date.now()-lt)>6*36e5;
-    meta.innerHTML='ARSO, NG Grčna, '+fmt(last)+(avg!=null?' · zadnja ura: '+ure[last]:'')+(stale?' · <b>meritev je starejša od 6 ur</b>':'');
+    meta.innerHTML='ARSO, NG Grčna, '+fmt(last)+(stale?' · <b>meritev je starejša od 6 ur</b>':'');
   }
   showNow(null,null);
   fetch('/api/zrak').then(function(r){return r.json();}).then(function(j){ if(j&&j.ok&&j.pm25!=null) showNow(j.do,j.pm25); }).catch(function(){});
@@ -657,7 +658,9 @@ a,button{-webkit-tap-highlight-color:transparent}
   var mNames=['jan','feb','mar','apr','maj','jun','jul','avg','sep','okt','nov','dec'];
   var MON=[10,11,12,1,2,3];
   function seasonOf(ds){var y=+ds.slice(0,4), m=+ds.slice(5,7); if(m>=10) return y; if(m<=3) return y-1; return null;}
-  var seasons={}; Object.keys(S.dnevi).forEach(function(d){var s=seasonOf(d); if(s!=null){(seasons[s]=seasons[s]||0); if(S.dnevi[d]!=null) seasons[s]++;}});
+  var MX=(S.maks&&Object.keys(S.maks).length)?S.maks:null, DV=MX||S.dnevi;
+  if(!MX){ document.getElementById('histLead').textContent='Dnevno povprečje PM2,5 na postaji ARSO NG Grčna. Vsak kvadratek je en dan. Pomakni miško ali tapni za vrednost.'; }
+  var seasons={}; Object.keys(DV).forEach(function(d){var s=seasonOf(d); if(s!=null){(seasons[s]=seasons[s]||0); if(DV[d]!=null) seasons[s]++;}});
   var now=new Date(), curS=now.getMonth()+1>=10?now.getFullYear():(now.getMonth()+1<=4?now.getFullYear()-1:null);
   if(curS!=null) seasons[curS]=seasons[curS]||0;
   var sKeys=Object.keys(seasons).map(Number).sort();
@@ -675,7 +678,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       var g=document.createElement('div'); g.className='days';
       for(var i=0;i<first;i++){var e=document.createElement('div');e.className='d x';g.appendChild(e);}
       for(var d=1;d<=dim;d++){
-        var k=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'), v=S.dnevi[k], c=document.createElement('div'); c.className='d';
+        var k=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'), v=DV[k], c=document.createElement('div'); c.className='d';
         if(v!=null){c.dataset.l=lvl(v); n++; if(v>15) over15++; if(worst==null||v>worst){worst=v;worstD=k;}}
         c.title=d+'. '+m+'. '+y+': '+(v!=null?v+' µg/m³':'ni podatka'); c.tabIndex=-1;
         c.addEventListener('mouseenter',function(){document.getElementById('tip').textContent=this.title;});
@@ -685,12 +688,12 @@ a,button{-webkit-tap-highlight-color:transparent}
       box.appendChild(g); cal.appendChild(box);
     });
     var hs=document.getElementById('hsum');
-    hs.innerHTML=n? '<div><b>'+over15+'</b><span>dni nad priporočilom SZO (15 µg/m³)</span></div><div><b>'+Math.round(100*over15/n)+' %</b><span>dni z meritvijo je bilo slabih</span></div><div><b>'+n+'</b><span>dni z meritvijo</span></div>'+(worst!=null?'<div><b>'+worst+'</b><span>najslabši dan ('+(+worstD.slice(8))+'. '+(+worstD.slice(5,7))+'.), '+(Math.round(worst/15*10)/10+'').replace('.',',')+'× nad priporočilom</span></div>':'')
-      : '<div><span>Za to sezono še ni shranjenih dnevnih podatkov. Ko je stran objavljena, se vsak dan doda samodejno.</span></div>';
-    document.getElementById('histSrc').textContent='Vir: ARSO. '+(sy<=2024?'Podatki 2024 niso dokončno potrjeni. Sezoni 2023/24 in 2024/25 sta delni (januar–marec oz. oktober–december 2024).':'Dnevno povprečje izračunamo iz urnih meritev, ko jih je vsaj 18.');
+    hs.innerHTML=n? '<div><b>'+over15+'</b><span>'+(MX?'dni, ko je vsaj ena urna meritev presegla 15 µg/m³':'dni nad priporočilom SZO (15 µg/m³)')+'</span></div><div><b>'+Math.round(100*over15/n)+' %</b><span>dni z meritvijo je bilo slabih</span></div><div><b>'+n+'</b><span>dni z meritvijo</span></div>'+(worst!=null?'<div><b>'+worst+'</b><span>'+(MX?'najvišja urna meritev':'najslabši dan')+' ('+(+worstD.slice(8))+'. '+(+worstD.slice(5,7))+'.), '+(Math.round(worst/15*10)/10+'').replace('.',',')+'× nad priporočilom</span></div>':'')
+      : '<div><span>Za to sezono še ni shranjenih dnevnih podatkov. Dodajajo se samodejno vsako uro.</span></div>';
+    document.getElementById('histSrc').textContent=MX?'Vir: urne meritve ARSO (za pretekle sezone prek evropske baze EEA). Priporočilo SZO (15 µg/m³) je določeno za 24-urno povprečje; tukaj ga primerjamo z najvišjo urno meritvijo dneva, zato je prikaz strožji od uradnega merila. Dan šteje, če ima vsaj 12 urnih meritev.'+(n&&n<150&&sy!==curS?' Ta sezona je delna (podatki za '+n+' dni).':'')+(sy===curS?' Letošnja sezona se dopolnjuje vsako uro.':''):'Vir: ARSO. '+(sy<=2024?'Podatki 2024 niso dokončno potrjeni. Sezoni 2023/24 in 2024/25 sta delni (januar–marec oz. oktober–december 2024).':'Dnevno povprečje izračunamo iz urnih meritev, ko jih je vsaj 18.');
   }
   sKeys.forEach(function(sy){var b=document.createElement('button');b.type='button';b.dataset.s=sy;b.textContent=sy+'/'+String(sy+1).slice(2);b.addEventListener('click',function(){draw(sy);});sBox.appendChild(b);});
-  if(sKeys.length){ var def=(curS!=null&&seasons[curS]>0)?curS:sKeys.filter(function(k){return seasons[k]>0;}).pop(); draw(def!=null?def:sKeys[sKeys.length-1]); }
+  if(sKeys.length){ var def=(curS!=null&&seasons[curS]>=30)?curS:(sKeys.filter(function(k){return seasons[k]>=150;}).pop()||sKeys.filter(function(k){return seasons[k]>0;}).pop()); draw(def!=null?def:sKeys[sKeys.length-1]); }
 
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var n=document.querySelector('[data-count]');
