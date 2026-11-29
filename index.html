@@ -176,6 +176,10 @@ footer li{margin-bottom:6px}
 .seasons{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
 .seasons button{font:inherit;font-size:.85rem;background:transparent;color:#dfe3e6;border:1px solid #3a4046;border-radius:99px;padding:5px 12px;cursor:pointer}
 .seasons button[aria-pressed="true"]{background:#fff;color:#111;border-color:#fff;font-weight:700}
+.metoda{display:inline-flex;flex-wrap:wrap;border:1px solid #3a4046;border-radius:22px;padding:3px;margin:14px 0 8px}
+.metoda button{font:inherit;font-size:.9rem;background:transparent;color:#dfe3e6;border:0;border-radius:99px;padding:8px 16px;cursor:pointer}
+.metoda button[aria-pressed="true"]{background:#c8321e;color:#fff;font-weight:700}
+.mexp{margin:0 0 6px;font-size:.95rem;color:#fff;font-weight:600}
 .hsum{display:flex;gap:10px 26px;flex-wrap:wrap;margin-bottom:16px}
 .hsum div b{display:block;font-size:1.9rem;line-height:1.1;color:#fff}
 .hsum div span{font-size:.82rem;color:#9aa3a9}
@@ -289,7 +293,9 @@ a,button{-webkit-tap-highlight-color:transparent}
 <div class="hist" id="hist">
   <div class="wrap">
     <h2>Kurilna sezona, dan za dnem</h2>
-    <p class="src" style="margin:0" id="histLead">Najvišja urna meritev PM2,5 v dnevu na postaji ARSO NG Grčna. Dan je označen kot slab, če je vsaj ena urna meritev presegla 15 µg/m³. Vsak kvadratek je en dan. Zelena = čist zrak ves dan, rdeča = slab zrak. Pomakni miško ali tapni kvadratek za podrobnosti.</p>
+    <p class="src" style="margin:0" id="histLead">Meritve PM2,5 na postaji ARSO NG Grčna. Vsak kvadratek je en dan: zelena = čist zrak, rdeča = slab zrak. Izberi, kako štejemo slab dan. Pomakni miško ali tapni kvadratek za podrobnosti.</p>
+    <div class="metoda" id="metoda" role="group" aria-label="Kdaj je dan slab?"><button type="button" data-m="max" aria-pressed="true">Najslabša ura</button><button type="button" data-m="avg" aria-pressed="false">Dnevno povprečje (SZO)</button></div>
+    <p class="mexp" id="mexp"></p>
     <div class="seasons" id="seasons" role="group" aria-label="Izberi sezono"></div>
     <div class="hsum" id="hsum"></div>
     <div class="cal" id="cal"></div>
@@ -657,6 +663,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   var MON=[10,11,12,1,2,3];
   function seasonOf(ds){var y=+ds.slice(0,4), m=+ds.slice(5,7); if(m>=10) return y; if(m<=3) return y-1; return null;}
   var MX=(S.maks&&Object.keys(S.maks).length)?S.maks:null, DV=MX||S.dnevi;
+  var AV=(S.dnevi&&Object.keys(S.dnevi).length)?S.dnevi:null, MODE=MX?'max':'avg', curSy=null;
   if(!MX){ document.getElementById('histLead').textContent='Dnevno povprečje PM2,5 na postaji ARSO NG Grčna. Vsak kvadratek je en dan. Pomakni miško ali tapni za vrednost.'; }
   var seasons={}; Object.keys(DV).forEach(function(d){var s=seasonOf(d); if(s!=null){(seasons[s]=seasons[s]||0); if(DV[d]!=null) seasons[s]++;}});
   var now=new Date(), curS=now.getMonth()+1>=10?now.getFullYear():(now.getMonth()+1<=4?now.getFullYear()-1:null);
@@ -668,6 +675,8 @@ a,button{-webkit-tap-highlight-color:transparent}
   histBtn.addEventListener('click',function(){var o=histBtn.getAttribute('aria-expanded')==='true';histBtn.setAttribute('aria-expanded',String(!o));hist.classList.toggle('open',!o);histBtn.textContent='Pregled kurilne sezone '+(o?'▾':'▴');});
   var sBox=document.getElementById('seasons');
   function draw(sy){
+    curSy=sy; DV=(MODE==='avg'?AV:MX)||{};
+    document.getElementById('mexp').textContent=MODE==='max'?'Slab dan = vsaj ena urna meritev nad mejo SZO (15 µg/m³).':'Slab dan = povprečje dneva nad mejo SZO (15 µg/m³). To je uradno merilo.';
     sBox.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===sy));});
     var cal=document.getElementById('cal'); cal.innerHTML=''; var n=0,over=0,over15=0,worst=null,worstD=null;
     MON.forEach(function(m){
@@ -678,7 +687,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       for(var d=1;d<=dim;d++){
         var k=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'), v=DV[k], c=document.createElement('div'); c.className='d';
         if(v!=null){c.dataset.l=v>15?2:0; n++; if(v>15) over15++; if(worst==null||v>worst){worst=v;worstD=k;}}
-        c.title=d+'. '+m+'. '+y+': '+(v==null?'ni meritve':(MX?'najslabša ura ':'')+v+' µg/m³, '+(v>15?(Math.round(v/15*10)/10+'').replace('.',',')+'× nad priporočilom':'pod priporočilom SZO')); c.tabIndex=-1;
+        c.title=d+'. '+m+'. '+y+': '+(v==null?'ni meritve':(MODE==='max'?'najslabša ura ':'povprečje dneva ')+v+' µg/m³, '+(v>15?(Math.round(v/15*10)/10+'').replace('.',',')+'× nad priporočilom':'pod priporočilom SZO')); c.tabIndex=-1;
         c.addEventListener('mouseenter',function(){document.getElementById('tip').textContent=this.title;});
         c.addEventListener('click',function(){document.getElementById('tip').textContent=this.title;});
         g.appendChild(c);
@@ -686,11 +695,13 @@ a,button{-webkit-tap-highlight-color:transparent}
       box.appendChild(g); cal.appendChild(box);
     });
     var hs=document.getElementById('hsum');
-    hs.innerHTML=n? '<div><b>'+over15+'</b><span>'+(MX?'dni, ko je vsaj ena urna meritev presegla 15 µg/m³':'dni nad priporočilom SZO (15 µg/m³)')+'</span></div><div><b>'+Math.round(100*over15/n)+' %</b><span>dni z meritvijo je bilo slabih</span></div><div><b>'+n+'</b><span>dni z meritvijo</span></div>'+(worst!=null?'<div><b>'+worst+'</b><span>'+(MX?'najvišja urna meritev':'najslabši dan')+' ('+(+worstD.slice(8))+'. '+(+worstD.slice(5,7))+'.), '+(Math.round(worst/15*10)/10+'').replace('.',',')+'× nad priporočilom</span></div>':'')
+    hs.innerHTML=n? '<div><b>'+over15+'</b><span>'+(MODE==='max'?'dni, ko je vsaj ena urna meritev presegla 15 µg/m³':'dni, ko je povprečje dneva preseglo 15 µg/m³')+'</span></div><div><b>'+Math.round(100*over15/n)+' %</b><span>dni z meritvijo je bilo slabih</span></div><div><b>'+n+'</b><span>dni z meritvijo</span></div>'+(worst!=null?'<div><b>'+worst+'</b><span>'+(MODE==='max'?'najvišja urna meritev':'najslabše dnevno povprečje')+' ('+(+worstD.slice(8))+'. '+(+worstD.slice(5,7))+'.), '+(Math.round(worst/15*10)/10+'').replace('.',',')+'× nad priporočilom</span></div>':'')
       : '<div><span>Za to sezono še ni shranjenih dnevnih podatkov. Dodajajo se samodejno vsako uro.</span></div>';
-    document.getElementById('histSrc').textContent=MX?'Vir: urne meritve ARSO (za pretekle sezone prek evropske baze EEA). Priporočilo SZO (15 µg/m³) je določeno za 24-urno povprečje; tukaj ga primerjamo z najvišjo urno meritvijo dneva, zato je prikaz strožji od uradnega merila. Dan šteje, če ima vsaj 12 urnih meritev.'+(n&&n<150&&sy!==curS?' Ta sezona je delna (podatki za '+n+' dni).':'')+(sy===curS?' Letošnja sezona se dopolnjuje vsako uro.':''):'Vir: ARSO. '+(sy<=2024?'Podatki 2024 niso dokončno potrjeni. Sezoni 2023/24 in 2024/25 sta delni (januar–marec oz. oktober–december 2024).':'Dnevno povprečje izračunamo iz urnih meritev, ko jih je vsaj 18.');
+    document.getElementById('histSrc').textContent=MODE==='max'?'Vir: urne meritve ARSO (za pretekle sezone prek evropske baze EEA). Priporočilo SZO (15 µg/m³) je določeno za 24-urno povprečje; tukaj ga primerjamo z najvišjo urno meritvijo dneva, zato je prikaz strožji od uradnega merila. Dan šteje, če ima vsaj 12 urnih meritev.'+(n&&n<150&&sy!==curS?' Ta sezona je delna (podatki za '+n+' dni).':'')+(sy===curS?' Letošnja sezona se dopolnjuje vsako uro.':''):'Vir: urne meritve ARSO (za pretekle sezone prek evropske baze EEA). Priporočilo SZO (15 µg/m³) velja za 24-urno povprečje, zato je to uradno merilo. Povprečje dneva izračunamo, ko ima dan vsaj 18 urnih meritev.'+(sy===curS?' Letošnja sezona se dopolnjuje vsak dan.':'');
   }
   sKeys.forEach(function(sy){var b=document.createElement('button');b.type='button';b.dataset.s=sy;b.textContent=sy+'/'+String(sy+1).slice(2);b.addEventListener('click',function(){draw(sy);});sBox.appendChild(b);});
+  document.querySelectorAll('#metoda button').forEach(function(b){b.addEventListener('click',function(){MODE=b.dataset.m;document.querySelectorAll('#metoda button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});document.getElementById('tip').textContent='';draw(curSy);});});
+  if(!MX||!AV) document.getElementById('metoda').style.display='none';
   if(sKeys.length){ var def=(curS!=null&&seasons[curS]>=30)?curS:(sKeys.filter(function(k){return seasons[k]>=150;}).pop()||sKeys.filter(function(k){return seasons[k]>0;}).pop()); draw(def!=null?def:sKeys[sKeys.length-1]); }
 
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
