@@ -1,0 +1,26 @@
+name: Dopolni urne meritve (ARSO 30 dni + EEA)
+on:
+  schedule:
+    - cron: '20 5 * * *'   # vsak dan zjutraj
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  dopolni:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas pyarrow
+      - run: python scripts/dopolni.py
+      - name: Shrani spremembe
+        run: |
+          if git diff --quiet; then echo "Ni sprememb"; exit 0; fi
+          git config user.name "zrak-bot"
+          git config user.email "zrak-bot@users.noreply.github.com"
+          git add data/sezona.js
+          git commit -m "Dopolnjene urne meritve $(date -u +%F)"
+          git pull --rebase
+          git push
