@@ -1,0 +1,30 @@
+name: Izdelaj ikone in sliko za deljenje
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ikone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q fonts-inter imagemagick librsvg2-bin
+      - run: |
+          CH=$(command -v google-chrome || command -v chromium)
+          $CH --headless=new --no-sandbox --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot=/tmp/og.png "file://$PWD/ikone/og.html"
+          convert /tmp/og.png -strip -quality 82 -interlace Plane og.jpg
+          rsvg-convert -w 512 -h 512 favicon.svg -o icon-512.png
+          rsvg-convert -w 192 -h 192 favicon.svg -o icon-192.png
+          rsvg-convert -w 180 -h 180 -b '#131619' favicon.svg -o apple-touch-icon.png
+          rsvg-convert -w 32 -h 32 favicon.svg -o /tmp/f32.png
+          rsvg-convert -w 16 -h 16 favicon.svg -o /tmp/f16.png
+          convert /tmp/f16.png /tmp/f32.png favicon.ico
+          identify og.jpg icon-512.png icon-192.png apple-touch-icon.png favicon.ico
+          fc-list | grep -i "inter" | head -3
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add og.jpg icon-512.png icon-192.png apple-touch-icon.png favicon.ico
+          git diff --cached --quiet || git commit -m "Ikone in slika za deljenje"
+          git pull --rebase
+          git push
