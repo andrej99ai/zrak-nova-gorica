@@ -89,6 +89,12 @@ try:
 except ImportError:
     print('pandas ni nameščen, EEA preskočen')
 
+# uradna dnevna povprečja ARSO (iz PDF), kjer urnih podatkov ni
+try:
+    for d, v in json.load(open('data/arso-dnevi.json', encoding='utf8')).items():
+        data['dnevi'].setdefault(d, v)
+except FileNotFoundError:
+    pass
 data['maks'] = dict(sorted(data['maks'].items()))
 data['dnevi'] = dict(sorted(data['dnevi'].items()))
 data['vir_maks'] = 'ARSO NG Grčna: urne meritve (zadnjih 30 dni z ARSO, starejše prek evropske baze EEA, točka SI0034A)'
