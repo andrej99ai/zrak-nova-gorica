@@ -357,7 +357,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       <div class="fig">
         <div class="n">~15</div>
         <div class="t">od teh bi lahko bilo iz naše občine, vsako leto.</div>
-        <div class="s">Groba ocena po deležu prebivalcev (MONG ≈ 1,5 % Slovenije) <span class="assume" title="To ni izmerjena številka. 1.034 × delež prebivalcev MONG v Sloveniji. Ker je zrak v Novi Gorici slabši od povprečja, je ocena verjetno prej prenizka kot previsoka. Pred objavo prosimo NIJZ za lokalno oceno.">ocena</span></div>
+        <div class="s">Groba ocena po deležu prebivalcev (MONG ≈ 1,5 % Slovenije) <span class="assume" title="To ni izmerjena številka. 1.034 × delež prebivalcev MONG v Sloveniji. Ker je zrak v Novi Gorici slabši od povprečja, je ocena verjetno prej prenizka kot previsoka. NIJZ bomo prosili za lokalno oceno.">ocena</span></div>
       </div>
       <div class="fig">
         <div class="n">15 let</div>
@@ -531,7 +531,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     </div>
 
     <div class="panel" id="p-pomagam" role="region" aria-label="Podpri zahteve">
-      <h3>Podpri zahteve občini <span class="assume" title="Podpisovanje in števec podpornikov še ne delujeta. Zaženeta se ob objavi strani.">osnutek</span></h3>
+      <h3>Podpri zahteve občini <span class="assume" title="Podpisovanje in števec podpornikov še ne delujeta.">osnutek</span></h3>
       <p>Več ljudi kot podpre, težje je občini reči ne. V Krakovu je 96 % od 4.800 mnenj v javni obravnavi podprlo prepoved in ta je obveljala.</p>
       <form class="signup" id="signup" novalidate>
         <label for="em">Tvoj e-naslov</label>
@@ -541,7 +541,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <p class="note" id="signupMsg" aria-live="polite">Osnutek: obrazec še ne shranjuje podatkov.</p>
       </form>
       <h3 style="margin-top:22px">Sledi opozorilom o slabem zraku</h3>
-      <p>Vsak dan, ko je zrak v Novi Gorici slab, objavimo opozorilo z izmerjeno vrednostjo na Facebooku in Instagramu.</p>
+      <p>Pripravljamo Facebook stran in Instagram profil. Ko bo zrak v Novi Gorici slab, bomo tam objavili opozorilo z izmerjeno vrednostjo.</p>
       <p class="social"><a class="btn dark" href="#" aria-disabled="true" title="Povezava bo dodana, ko bo stran ustvarjena">Facebook</a> <a class="btn dark" href="#" aria-disabled="true" title="Povezava bo dodana, ko bo profil ustvarjen">Instagram</a> <span class="assume" title="Facebook stran in Instagram profil še ne obstajata.">osnutek</span></p>
       <h3 style="margin-top:22px">Pošlji naprej</h3>
       <div class="share">
@@ -595,12 +595,12 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="assumptions">
       <b style="color:#fff">Predpostavke in omejitve osnutka</b>
       <ul>
-        <li>»~15 smrti v naši občini« je groba ocena (1.034 × delež prebivalcev MONG, približno 32.000 od 2,1 milijona). Ni izmerjena. Pred objavo prosimo NIJZ za lokalno številko ali oceno umaknemo.</li>
+        <li>»~15 smrti v naši občini« je groba ocena (1.034 × delež prebivalcev MONG, približno 32.000 od 2,1 milijona). Ni izmerjena. NIJZ bomo prosili za lokalno številko, do takrat ostaja označena kot ocena.</li>
         <li>Novica MONG ne navaja koncentracij ali deležev virov za raziskavo UNG. Ko dobimo polno poročilo, dodamo graf.</li>
         <li>Kdo lahko sprejme posamezen ukrep je naša presoja. Besedila ljubljanskega odloka nismo mogli prebrati v celoti, pristojnosti redarstva pa še nismo preverili.</li>
-        <li>Številke drugih mest so povzete po navedenih virih in jih pred objavo še enkrat preverimo.</li>
-        <li>Trenutno stanje zraka bere urne meritve ARSO (postaja NG Grčna). Prikazujemo dneve z izmerjenim slabim zrakom: dan je slab, če je vsaj ena urna meritev PM2,5 presegla 15 µg/m³. Ta vrednost je priporočilo Svetovne zdravstvene organizacije, ki je sicer določeno za 24-urno povprečje, zato je naš prikaz strožji od uradnega merila in od zakonskih mej EU (dnevna meja od leta 2030: 25 µg/m³ kot povprečje).</li>
-        <li>Obrazec za podporo je samo osnutek in ne shranjuje ničesar. Facebook stran in Instagram profil še ne obstajata. Stran ni objavljena na spletu.</li>
+        <li>Številke drugih mest so povzete po navedenih virih.</li>
+        <li>Vse meritve so urne meritve PM2,5 na postaji ARSO NG Grčna. Vrstica na vrhu pokaže ČIST ali SLAB glede na najslabšo uro današnjega dne. V pregledu sezone je dan privzeto slab, če je vsaj ena urna meritev presegla 15 µg/m³. Ta vrednost je priporočilo Svetovne zdravstvene organizacije, ki je sicer določeno za 24-urno povprečje, zato je ta prikaz strožji od uradnega merila. Z gumbom »Povprečje dneva (SZO)« vidiš tudi uradno merilo. Zakonske meje EU so višje (dnevna meja od leta 2030: 25 µg/m³ kot povprečje). Prikazujemo sezone od 2025/26 naprej.</li>
+        <li>Obrazec za podporo še ne shranjuje ničesar. Facebook stran in Instagram profil še ne obstajata.</li>
       </ul>
     </div>
     <p class="note" style="color:#aab2b8">Dihamo, kar kurimo · delovno ime kampanje · osnutek, november 2026</p>
@@ -662,8 +662,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 
   // ŽIVO STANJE + PREGLED SEZONE
   var S=window.SEZONA||{dnevi:{},ure:{}}; S.ure=S.ure||{}; S.dnevi=S.dnevi||{};
-  var LV=[{t:'DOBER',max:15},{t:'SLAB',max:30},{t:'ZELO SLAB',max:45},{t:'IZJEMNO SLAB',max:1e9}];
-  function lvl(v){for(var i=0;i<LV.length;i++) if(v<=LV[i].max) return i; return 3;}
   function parseK(k){return new Date(k.replace(' ','T')+':00');}
   function dayOf(k){var p=k.split(' '); if(p[1]==='00:00'){var t=new Date(p[0]+'T12:00:00Z'); t.setUTCDate(t.getUTCDate()-1); return t.toISOString().slice(0,10);} return p[0];}
   function fmt(k){var d=parseK(k);return d.getDate()+'. '+(d.getMonth()+1)+'. ob '+String(d.getHours()).padStart(2,'0')+':00';}
@@ -671,7 +669,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     var pill=document.getElementById('nowPill'), val=document.getElementById('nowVal'), meta=document.getElementById('nowMeta');
     var ure=Object.assign({},S.ure); if(latestK!=null) ure[latestK]=latestV;
     var keys=Object.keys(ure).sort(); var last=keys[keys.length-1];
-    if(!last){ pill.textContent='ni podatkov'; val.textContent=''; meta.innerHTML='Živi podatki se prikažejo, ko je stran objavljena. Trenutne meritve: <a href="https://www.arso.gov.si/zrak/kakovost%20zraka/podatki/" target="_blank" rel="noopener">ARSO</a>.'; return; }
+    if(!last){ pill.textContent='ni podatkov'; val.textContent=''; meta.innerHTML='Zadnja meritev trenutno ni dosegljiva. Trenutne meritve: <a href="https://www.arso.gov.si/zrak/kakovost%20zraka/podatki/" target="_blank" rel="noopener">ARSO</a>.'; return; }
     var lt=parseK(last), danes=dayOf(last), mx=null;
     keys.forEach(function(k){ if(dayOf(k)===danes && (mx==null||ure[k]>mx)) mx=ure[k]; });
     var slab=mx>15;
@@ -688,7 +686,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   function seasonOf(ds){var y=+ds.slice(0,4), m=+ds.slice(5,7); if(m>=10) return y; if(m<=3) return y-1; return null;}
   var MX=(S.maks&&Object.keys(S.maks).length)?S.maks:null, DV=MX||S.dnevi;
   var AV=(S.dnevi&&Object.keys(S.dnevi).length)?S.dnevi:null, MODE=MX?'max':'avg', curSy=null;
-  if(!MX){ document.getElementById('histLead').textContent='Dnevno povprečje PM2,5 na postaji ARSO NG Grčna. Vsak kvadratek je en dan. Pomakni miško ali tapni za vrednost.'; }
+  if(!MX){ document.getElementById('histLead').textContent='Povprečje dneva PM2,5 na postaji ARSO NG Grčna. Vsak kvadratek je en dan. Tapni kvadratek za podrobnosti.'; }
   var seasons={}; var ALL=Object.assign({},AV||{},MX||{}); Object.keys(ALL).forEach(function(d){var s=seasonOf(d); if(s!=null){(seasons[s]=seasons[s]||0); if(ALL[d]!=null) seasons[s]++;}});
   var now=new Date(), curS=now.getMonth()+1>=10?now.getFullYear():(now.getMonth()+1<=4?now.getFullYear()-1:null);
   if(curS!=null) seasons[curS]=seasons[curS]||0;
@@ -700,7 +698,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   var sBox=document.getElementById('seasons');
   function draw(sy){
     curSy=sy; DV=(MODE==='avg'?AV:MX)||{};
-    document.getElementById('mexp').textContent=MODE==='max'?'Slab dan = vsaj ena ura nad 15 µg/m³ (meja SZO).':'Slab dan = povprečje dneva nad 15 µg/m³ (uradno merilo SZO).';
+    document.getElementById('mexp').textContent=MODE==='max'?'Slab dan = vsaj ena ura nad 15 µg/m³ (priporočilo SZO).':'Slab dan = povprečje dneva nad 15 µg/m³ (uradno merilo SZO).';
     sBox.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.s===sy));});
     var cal=document.getElementById('cal'); cal.innerHTML=''; var n=0,over=0,over15=0,worst=null,worstD=null;
     MON.forEach(function(m){
@@ -712,7 +710,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       for(var d=1;d<=dim;d++){
         var k=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'), v=DV[k], c=document.createElement('div'); c.className='d';
         if(v!=null){c.dataset.l=v>15?2:0; n++; if(v>15) over15++; if(worst==null||v>worst){worst=v;worstD=k;}}
-        c.title=d+'. '+m+'. '+y+': '+(v==null?'ni meritve':(MODE==='max'?'najslabša ura ':'povprečje dneva ')+v+' µg/m³, '+(v>15?(Math.round(v/15*10)/10+'').replace('.',',')+'× nad priporočilom':'pod priporočilom SZO')); c.tabIndex=-1;
+        c.title=d+'. '+m+'. '+y+': '+(v==null?'ni meritve':(MODE==='max'?'najslabša ura ':'povprečje dneva ')+v+' µg/m³, '+(v>15?(Math.round(v/15*10)/10+'').replace('.',',')+'× nad priporočilom SZO':'pod priporočilom SZO')); c.tabIndex=-1;
         c.addEventListener('mouseenter',function(){document.getElementById('tip').textContent=this.title;});
         c.addEventListener('click',function(){document.getElementById('tip').textContent=this.title;});
         g.appendChild(c);
@@ -722,7 +720,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     var hs=document.getElementById('hsum');
     var slab=function(k){return k===1?'slab dan':(k===2?'slaba dneva':(k===3||k===4?'slabi dnevi':'slabih dni'));};
     document.getElementById('hhead').innerHTML=n?(sy===curS?'Letos ':'Sezona '+sy+'/'+String(sy+1).slice(2)+': ')+'<b>'+over15+'</b> '+slab(over15)+' od '+n+' <span>('+Math.round(100*over15/n)+' %)</span>':'';
-    hs.innerHTML=n? (worst!=null?'<div><b>'+worst+' µg/m³</b><span>'+(MODE==='max'?'najslabša ura':'najslabše povprečje dneva')+' ('+(+worstD.slice(8))+'. '+(+worstD.slice(5,7))+'.), '+(Math.round(worst/15*10)/10+'').replace('.',',')+'× nad mejo SZO</span></div>':'')
+    hs.innerHTML=n? (worst!=null?'<div><b>'+worst+' µg/m³</b><span>'+(MODE==='max'?'najslabša ura':'najslabše povprečje dneva')+' ('+(+worstD.slice(8))+'. '+(+worstD.slice(5,7))+'.), '+(Math.round(worst/15*10)/10+'').replace('.',',')+'× nad priporočilom SZO</span></div>':'')
       : '<div><span>'+(sy===curS?'Za to sezono še ni podatkov. Dodajajo se samodejno.':(MODE==='max'?'Za to sezono urne meritve niso javno dostopne. Izberi »Povprečje dneva (SZO)«.':'Za to sezono povprečja še niso dodana.'))+'</span></div>';
     document.getElementById('histSrc').textContent=MODE==='max'?'Vir: urne meritve ARSO (za pretekle sezone prek evropske baze EEA). Priporočilo SZO (15 µg/m³) je določeno za 24-urno povprečje; tukaj ga primerjamo z najvišjo urno meritvijo dneva, zato je prikaz strožji od uradnega merila. Dan šteje, če ima vsaj 12 urnih meritev.'+(n&&n<150&&sy!==curS?' Ta sezona je delna (podatki za '+n+' dni).':'')+(sy===curS?' Letošnja sezona se dopolnjuje vsako uro.':''):'Vir: urne meritve ARSO (za pretekle sezone prek evropske baze EEA). Priporočilo SZO (15 µg/m³) velja za 24-urno povprečje, zato je to uradno merilo. Povprečje dneva izračunamo, ko ima dan vsaj 18 urnih meritev.'+(sy===curS?' Letošnja sezona se dopolnjuje vsak dan.':'');
   }
