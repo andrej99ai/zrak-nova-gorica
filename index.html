@@ -644,8 +644,8 @@ a,button{-webkit-tap-highlight-color:transparent}
     if(!last){ pill.textContent='ni podatkov'; val.textContent=''; meta.innerHTML='Živi podatki se prikažejo, ko je stran objavljena. Trenutne meritve: <a href="https://www.arso.gov.si/zrak/kakovost%20zraka/podatki/" target="_blank" rel="noopener">ARSO</a>.'; return; }
     var lt=parseK(last), danes=dayOf(last), mx=null;
     keys.forEach(function(k){ if(dayOf(k)===danes && (mx==null||ure[k]>mx)) mx=ure[k]; });
-    var l=lvl(mx);
-    pill.dataset.l=l; pill.textContent=LV[l].t;
+    var slab=mx>15;
+    pill.dataset.l=slab?2:0; pill.textContent=slab?'SLAB':'ČIST';
     val.innerHTML='<b>'+ure[last]+'</b> µg/m³ PM2,5 · zadnja ura'+(mx>ure[last]?' · danes najvišja <b>'+mx+'</b>':'');
     var stale=(Date.now()-lt)>6*36e5;
     meta.innerHTML='ARSO, NG Grčna, '+fmt(last)+(stale?' · <b>meritev je starejša od 6 ur</b>':'');
