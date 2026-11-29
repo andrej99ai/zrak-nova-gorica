@@ -39,15 +39,25 @@ df['dan'] = df['Start'].dt.strftime('%Y-%m-%d')
 df = df.sort_values('ds', ascending=False).drop_duplicates(['Samplingpoint', 'Start'])
 
 # katera merilna točka je NG Grčna: najmanjše odstopanje dnevnih povprečij
-best = None
+df['dan_end'] = (pd.to_datetime(df['End']) - pd.Timedelta(minutes=1)).dt.strftime('%Y-%m-%d')
+res = []
 for sp, g in df.groupby('Samplingpoint'):
-    dm = g.groupby('dan')['Value'].mean()
-    common = [d for d in dnevi if d in dm.index]
-    if len(common) < 30: continue
-    err = sum(abs(dm[d] - dnevi[d]) for d in common) / len(common)
-    print(f'{sp}: {len(common)} skupnih dni, povprečno odstopanje {err:.2f}')
-    if best is None or err < best[1]: best = (sp, err, len(common))
-if not best or best[1] > 3: sys.exit(f'Postaje ne najdem zanesljivo: {best}')
+    for col in ('dan', 'dan_end'):
+        dm = g.groupby(col)['Value'].mean()
+        common = [d for d in dnevi if d in dm.index]
+        if len(common) < 30: continue
+        a = pd.Series([dm[d] for d in common]); b = pd.Series([dnevi[d] for d in common])
+        err = (a - b).abs().mean(); kor = a.corr(b); med = (a - b).abs().median()
+        print(f'{sp} {col}: {len(common)} dni, odstopanje {err:.2f}, mediana {med:.2f}, korelacija {kor:.3f}')
+        res.append((err, sp, col, kor))
+res.sort()
+best = (res[0][1], res[0][0], res[0][2]) if res else None
+if not res or res[0][3] < 0.9 or (len(res) > 1 and res[0][0] > 0.7 * min(r[0] for r in res if r[1] != res[0][1])):
+    sys.exit(f'Postaje ne najdem zanesljivo: {res[:3]}')
+df['dan'] = df[best[2]]
+g0 = df[df['Samplingpoint'] == best[0]]
+for d in ('2024-12-18', '2024-01-14', '2024-11-15'):
+    print('preverba', d, 'ARSO', data['dnevi'].get(d), 'EEA povpr.', round(g0[g0['dan'] == d]['Value'].mean(), 1), 'EEA maks', g0[g0['dan'] == d]['Value'].max())
 print('IZBRANA:', best)
 
 g = df[df['Samplingpoint'] == best[0]]
