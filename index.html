@@ -289,17 +289,15 @@ a,button{-webkit-tap-highlight-color:transparent}
 <div class="hist" id="hist">
   <div class="wrap">
     <h2>Kurilna sezona, dan za dnem</h2>
-    <p class="src" style="margin:0" id="histLead">Najvišja urna meritev PM2,5 v dnevu na postaji ARSO NG Grčna. Dan je označen kot slab, če je vsaj ena urna meritev presegla 15 µg/m³. Vsak kvadratek je en dan. Pomakni miško ali tapni za vrednost.</p>
+    <p class="src" style="margin:0" id="histLead">Najvišja urna meritev PM2,5 v dnevu na postaji ARSO NG Grčna. Dan je označen kot slab, če je vsaj ena urna meritev presegla 15 µg/m³. Vsak kvadratek je en dan. Zelena = čist zrak ves dan, rdeča = slab zrak. Pomakni miško ali tapni kvadratek za podrobnosti.</p>
     <div class="seasons" id="seasons" role="group" aria-label="Izberi sezono"></div>
     <div class="hsum" id="hsum"></div>
     <div class="cal" id="cal"></div>
     <div class="tip" id="tip"></div>
     <div class="legend">
-      <span><i style="background:#2f7d4f"></i>do 15: v mejah priporočila SZO</span>
-      <span><i style="background:#d9622b"></i>15–30: nad priporočilom (do 2×)</span>
-      <span><i style="background:#c8321e"></i>30–45: 2–3× nad priporočilom</span>
-      <span><i style="background:#7d1f3d"></i>nad 45: več kot 3× nad priporočilom</span>
-      <span><i style="background:#262b30"></i>ni podatka</span>
+      <span><i style="background:#2f7d4f"></i>čist zrak</span>
+      <span><i style="background:#c8321e"></i>slab zrak</span>
+      <span><i style="background:#262b30"></i>ni meritve</span>
     </div>
     <p class="src" id="histSrc" style="margin-top:10px"></p>
   </div>
@@ -679,8 +677,8 @@ a,button{-webkit-tap-highlight-color:transparent}
       for(var i=0;i<first;i++){var e=document.createElement('div');e.className='d x';g.appendChild(e);}
       for(var d=1;d<=dim;d++){
         var k=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'), v=DV[k], c=document.createElement('div'); c.className='d';
-        if(v!=null){c.dataset.l=lvl(v); n++; if(v>15) over15++; if(worst==null||v>worst){worst=v;worstD=k;}}
-        c.title=d+'. '+m+'. '+y+': '+(v!=null?v+' µg/m³':'ni podatka'); c.tabIndex=-1;
+        if(v!=null){c.dataset.l=v>15?2:0; n++; if(v>15) over15++; if(worst==null||v>worst){worst=v;worstD=k;}}
+        c.title=d+'. '+m+'. '+y+': '+(v==null?'ni meritve':(MX?'najslabša ura ':'')+v+' µg/m³, '+(v>15?(Math.round(v/15*10)/10+'').replace('.',',')+'× nad priporočilom':'pod priporočilom SZO')); c.tabIndex=-1;
         c.addEventListener('mouseenter',function(){document.getElementById('tip').textContent=this.title;});
         c.addEventListener('click',function(){document.getElementById('tip').textContent=this.title;});
         g.appendChild(c);
