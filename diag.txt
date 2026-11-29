@@ -23,46 +23,128 @@ ARSO 25 Črnomelj 283
 ARSO 26 Brezje pri Grosupljem 668
 EEA točk: 18
 
-EEA SPO-SI0001A_06001_101.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+EEA SPO-SI0001A_06001_101.parquet Start primer: 2026-11-29 10:00:00 End: 2026-11-29 11:00:00 AggType <ArrowStringArray>
 ['hour']
 Length: 1, dtype: str
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/ops/array_ops.py", line 223, in _na_arithmetic_op
-    result = func(left, right)
-             ^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/computation/expressions.py", line 286, in evaluate
-    return _evaluate(op, op_str, left_op, right_op)  # type: ignore[misc]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/computation/expressions.py", line 85, in _evaluate_standard
-    return op(left_op, right_op)
-           ^^^^^^^^^^^^^^^^^^^^^
-TypeError: unsupported operand type(s) for -: 'decimal.Decimal' and 'float'
+  korel 1.0 | e02 CE Bolnica | zamik 0 h | ur 693 | odst 0.3 | povp EEA 16.8 ARSO 16.9
+  korel 0.94 | e02 CE Bolnica | zamik 1 h | ur 692 | odst 2.4 | povp EEA 16.8 ARSO 16.9
+  korel 0.939 | e02 CE Bolnica | zamik -1 h | ur 691 | odst 2.5 | povp EEA 16.8 ARSO 16.9
 
-During handling of the above exception, another exception occurred:
+EEA SPO-SI0002A_06001_101.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 1.0 | e01 MB Titova | zamik 0 h | ur 712 | odst 0.2 | povp EEA 13.1 ARSO 13.1
+  korel 0.969 | e01 MB Titova | zamik 1 h | ur 713 | odst 1.6 | povp EEA 13.1 ARSO 13.1
+  korel 0.968 | e01 MB Titova | zamik -1 h | ur 711 | odst 1.6 | povp EEA 13.1 ARSO 13.1
 
-Traceback (most recent call last):
-  File "/home/runner/work/zrak-nova-gorica/zrak-nova-gorica/scripts/diag.py", line 53, in <module>
-    res.append((round(j.iloc[:, 0].corr(j.iloc[:, 1]), 3), name, off, len(j), round((j.iloc[:, 0] - j.iloc[:, 1]).abs().mean(), 1), round(j.iloc[:, 0].mean(), 1), round(j.iloc[:, 1].mean(), 1)))
-                                                                                     ~~~~~~~~~~~~~^~~~~~~~~~~~~~
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/ops/common.py", line 140, in new_method
-    return method(self, other)
-           ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/arraylike.py", line 219, in __sub__
-    return self._arith_method(other, operator.sub)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/series.py", line 7388, in _arith_method
-    return base.IndexOpsMixin._arith_method(self, other, op)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/base.py", line 1717, in _arith_method
-    result = ops.arithmetic_op(lvalues, rvalues, op)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/ops/array_ops.py", line 292, in arithmetic_op
-    res_values = _na_arithmetic_op(left, right, op)  # type: ignore[arg-type]
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/ops/array_ops.py", line 232, in _na_arithmetic_op
-    result = _masked_arith_op(left, right, op)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/ops/array_ops.py", line 168, in _masked_arith_op
-    result[mask] = op(xrav[mask], yrav[mask])
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: unsupported operand type(s) for -: 'decimal.Decimal' and 'float'
+EEA SPO-SI0033A_06001_101.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 1.0 | e03 MS Rakičan | zamik 0 h | ur 693 | odst 0.2 | povp EEA 16.5 ARSO 16.5
+  korel 0.911 | e03 MS Rakičan | zamik 1 h | ur 694 | odst 2.4 | povp EEA 16.5 ARSO 16.5
+  korel 0.911 | e03 MS Rakičan | zamik -1 h | ur 692 | odst 2.4 | povp EEA 16.5 ARSO 16.5
+
+EEA SPO-SI0036A_06001_101.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 0.999 | e06 Zagorje | zamik 0 h | ur 706 | odst 0.3 | povp EEA 13.8 ARSO 13.8
+  korel 0.892 | e06 Zagorje | zamik 1 h | ur 707 | odst 2.5 | povp EEA 13.8 ARSO 13.8
+  korel 0.891 | e06 Zagorje | zamik -1 h | ur 705 | odst 2.5 | povp EEA 13.8 ARSO 13.8
+
+EEA SPO-SI0037A_06001_100.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 0.999 | e07 Hrastnik | zamik 0 h | ur 687 | odst 0.2 | povp EEA 11.3 ARSO 11.4
+  korel 0.934 | e07 Hrastnik | zamik 1 h | ur 688 | odst 1.6 | povp EEA 11.3 ARSO 11.4
+  korel 0.932 | e07 Hrastnik | zamik -1 h | ur 686 | odst 1.7 | povp EEA 11.3 ARSO 11.3
+
+EEA SPO-SI0061A_06001_101.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 0.999 | e16 Novo mesto | zamik 0 h | ur 689 | odst 0.3 | povp EEA 14.9 ARSO 14.9
+  korel 0.88 | e16 Novo mesto | zamik 1 h | ur 688 | odst 2.6 | povp EEA 14.9 ARSO 14.9
+  korel 0.88 | e16 Novo mesto | zamik -1 h | ur 686 | odst 2.6 | povp EEA 14.9 ARSO 14.9
+
+EEA SPO-SI0071A_06001_101.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 1.0 | e21 MS Cankarjeva | zamik 0 h | ur 705 | odst 0.2 | povp EEA 19.4 ARSO 19.4
+  korel 0.898 | e21 MS Cankarjeva | zamik 1 h | ur 706 | odst 3.3 | povp EEA 19.3 ARSO 19.4
+  korel 0.898 | e21 MS Cankarjeva | zamik -1 h | ur 704 | odst 3.3 | povp EEA 19.4 ARSO 19.4
+
+EEA SPO-SI0072A_06001_100.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 0.999 | e15 LJ Celovška | zamik 0 h | ur 693 | odst 0.3 | povp EEA 13.2 ARSO 13.2
+  korel 0.954 | e00 LJ Bežigrad | zamik 0 h | ur 683 | odst 1.7 | povp EEA 13.4 ARSO 14.0
+  korel 0.947 | e15 LJ Celovška | zamik 1 h | ur 694 | odst 1.6 | povp EEA 13.2 ARSO 13.2
+
+EEA SPO-SI0074A_06001_102.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 0.999 | e05 Trbovlje | zamik 0 h | ur 693 | odst 0.3 | povp EEA 12.1 ARSO 12.1
+  korel 0.934 | e05 Trbovlje | zamik -1 h | ur 692 | odst 1.9 | povp EEA 12.1 ARSO 12.1
+  korel 0.932 | e05 Trbovlje | zamik 1 h | ur 694 | odst 1.9 | povp EEA 12.1 ARSO 12.1
+
+EEA SPO-SI0075A_06001_101.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 1.0 | e22 LJ Vič | zamik 0 h | ur 695 | odst 0.2 | povp EEA 14.5 ARSO 14.5
+  korel 0.927 | e22 LJ Vič | zamik 1 h | ur 696 | odst 2.0 | povp EEA 14.5 ARSO 14.5
+  korel 0.925 | e22 LJ Vič | zamik -1 h | ur 694 | odst 2.1 | povp EEA 14.5 ARSO 14.5
+
+EEA SPO-SI0076A_06001_101.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 1.0 | e20 CE Ljubljanska | zamik 0 h | ur 712 | odst 0.3 | povp EEA 16.3 ARSO 16.3
+  korel 0.929 | e02 CE Bolnica | zamik 0 h | ur 692 | odst 2.5 | povp EEA 16.5 ARSO 16.9
+  korel 0.914 | e20 CE Ljubljanska | zamik 1 h | ur 713 | odst 2.8 | povp EEA 16.3 ARSO 16.3
+
+EEA SPO-SI0077A_06001_101.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 1.0 | e18 Ptuj | zamik 0 h | ur 696 | odst 0.3 | povp EEA 15.4 ARSO 15.5
+  korel 0.94 | e18 Ptuj | zamik 1 h | ur 697 | odst 2.2 | povp EEA 15.4 ARSO 15.5
+  korel 0.94 | e18 Ptuj | zamik -1 h | ur 695 | odst 2.2 | povp EEA 15.5 ARSO 15.5
+
+EEA SPO-SI0003A_06001_101.parquet Start primer: 2026-11-29 10:00:00 End: 2026-11-29 11:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 0.999 | e00 LJ Bežigrad | zamik 0 h | ur 684 | odst 0.2 | povp EEA 14.1 ARSO 14.1
+  korel 0.957 | e00 LJ Bežigrad | zamik 1 h | ur 682 | odst 1.6 | povp EEA 14.1 ARSO 14.1
+  korel 0.955 | e00 LJ Bežigrad | zamik -1 h | ur 682 | odst 1.6 | povp EEA 14.1 ARSO 14.1
+
+EEA SPO-SI0008R_06001_101.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 0.998 | e08 Iskrba | zamik 0 h | ur 577 | odst 0.3 | povp EEA 6.1 ARSO 6.1
+  korel 0.954 | e08 Iskrba | zamik 1 h | ur 577 | odst 0.8 | povp EEA 6.1 ARSO 6.1
+  korel 0.954 | e08 Iskrba | zamik -1 h | ur 575 | odst 0.8 | povp EEA 6.1 ARSO 6.1
+
+EEA SPO-SI0034A_06001_101.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 0.999 | e04 NG Grčna | zamik 0 h | ur 677 | odst 0.3 | povp EEA 10.5 ARSO 10.5
+  korel 0.846 | e04 NG Grčna | zamik 1 h | ur 678 | odst 2.4 | povp EEA 10.4 ARSO 10.5
+  korel 0.845 | e04 NG Grčna | zamik -1 h | ur 676 | odst 2.4 | povp EEA 10.5 ARSO 10.5
+
+EEA SPO-SI0038A_06001_101.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 0.999 | e10 Koper | zamik 0 h | ur 644 | odst 0.3 | povp EEA 6.7 ARSO 6.7
+  korel 0.943 | e10 Koper | zamik 1 h | ur 645 | odst 1.1 | povp EEA 6.7 ARSO 6.7
+  korel 0.943 | e10 Koper | zamik -1 h | ur 643 | odst 1.1 | povp EEA 6.7 ARSO 6.8
+
+EEA SPO-SI0059A_06001_101.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 1.0 | e14 MB Vrbanski | zamik 0 h | ur 699 | odst 0.3 | povp EEA 13.1 ARSO 13.2
+  korel 0.954 | e14 MB Vrbanski | zamik 1 h | ur 700 | odst 1.7 | povp EEA 13.1 ARSO 13.2
+  korel 0.953 | e14 MB Vrbanski | zamik -1 h | ur 698 | odst 1.7 | povp EEA 13.2 ARSO 13.1
+
+EEA SPO-SI0073A_06001_100.parquet Start primer: 2026-11-29 09:00:00 End: 2026-11-29 10:00:00 AggType <ArrowStringArray>
+['hour']
+Length: 1, dtype: str
+  korel 0.999 | e19 Kranj | zamik 0 h | ur 703 | odst 0.3 | povp EEA 13.3 ARSO 13.3
+  korel 0.825 | e19 Kranj | zamik 1 h | ur 704 | odst 2.9 | povp EEA 13.3 ARSO 13.3
+  korel 0.823 | e19 Kranj | zamik -1 h | ur 702 | odst 3.0 | povp EEA 13.3 ARSO 13.3
