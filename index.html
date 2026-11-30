@@ -183,18 +183,18 @@ footer li{margin-bottom:6px}
 .now{background:rgba(14,16,18,.92);color:#eef0f1;border:1px solid #2a2f33;border-radius:16px;margin:16px 0 4px;max-width:900px}
 .now[hidden]{display:none}
 .now .wrap{padding-left:20px;padding-right:20px}
-.zrak-btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:1.02rem;font-weight:700;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:11px 20px;margin-top:22px;cursor:pointer;text-align:left}
-.zrak-btn:hover{border-color:#fff}
-.zrak-btn b{color:#ff6b57;font-size:1.2em}
-.zrak-btn .arr{transition:transform .2s}
+.zrak-btn{display:inline-flex;align-items:center;gap:16px;font:inherit;color:#fff;background:#d63b25;border:0;border-radius:14px;padding:13px 16px 13px 22px;margin-top:26px;cursor:pointer;text-align:left;box-shadow:0 6px 22px rgba(214,59,37,.45);animation:zpulse 1.6s ease-out .8s 2}
+.zrak-btn:hover{background:#e8472f}
+.zrak-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.zrak-btn .l1{display:block;font-size:1.15rem;font-weight:800;line-height:1.25}
+.zrak-btn .l2{display:block;font-size:.92rem;font-weight:600;color:#ffe3dd;margin-top:2px}
+.zrak-btn .l2 b{color:#fff;font-weight:850}
+.zrak-btn .arr{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);font-size:1.15rem;transition:transform .2s}
+.zrak-btn[aria-expanded="true"]{animation:none}
 .zrak-btn[aria-expanded="true"] .arr{transform:rotate(180deg)}
-@media (max-width:640px){
-  .zrak-btn{display:flex;width:100%;justify-content:space-between;border-radius:14px;padding:12px 18px}
-  .zrak-btn .sep{display:none}
-  .zrak-btn .l1,.zrak-btn .l2{display:block}
-  .zrak-btn .l2{font-weight:600;font-size:.92rem;color:#cfd4d8;margin-top:2px}
-  .zrak-btn .arr{font-size:1.2rem}
-}
+@keyframes zpulse{0%{box-shadow:0 6px 22px rgba(214,59,37,.45),0 0 0 0 rgba(239,90,67,.65)}100%{box-shadow:0 6px 22px rgba(214,59,37,.45),0 0 0 16px rgba(239,90,67,0)}}
+@media (prefers-reduced-motion:reduce){.zrak-btn{animation:none}}
+@media (max-width:640px){.zrak-btn{display:flex;width:100%;justify-content:space-between}}
 .now .lbl{font-size:.82rem;color:#9aa3a9;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 .pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;border-radius:99px;padding:5px 14px;font-size:.95rem;background:#3a4046;color:#fff}
 .pill[data-l="0"]{background:#2f7d4f}.pill[data-l="1"]{background:#d9622b}.pill[data-l="2"]{background:#c8321e}.pill[data-l="3"]{background:#7d1f3d}
@@ -204,7 +204,7 @@ footer li{margin-bottom:6px}
 .now .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 34px;align-items:start;padding-top:12px;padding-bottom:12px}
 .now .part{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:0}
 .now .part .lbl{width:100%}
-.now .m30{border-left:1px solid #2a2f33;padding-left:34px}
+.now .part+.part{border-left:1px solid #2a2f33;padding-left:34px}
 .now .m30 .cnt{font-size:1.05rem}.now .m30 .cnt b{font-size:1.35rem;color:#ff6b57}
 .strip{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;width:100%;max-width:420px}
 .strip .d{aspect-ratio:auto;height:20px;border-radius:2px;cursor:pointer}
@@ -248,7 +248,7 @@ section.hist{padding:56px 0}
 @media (max-width:900px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){
   .now .wrap{grid-template-columns:1fr;gap:12px}
-  .now .m30{border-left:0;padding-left:0;border-top:1px solid #2a2f33;padding-top:10px}
+  .now .part+.part{border-left:0;padding-left:0;border-top:1px solid #2a2f33;padding-top:10px}
   .strip{max-width:none}
   .strip .d{height:18px}
   .cal{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -340,20 +340,20 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="eyebrow">Nova Gorica · vsako zimo</div>
     <h1>Pozimi vdihavamo <span class="el">arzen</span> in <span class="el">krom</span>.</h1>
     <p class="lead">Univerza v Novi Gorici jih je našla v delcih, ki jih dihamo. Prihajajo iz dima, ko gori barvan in impregniran les. Delci v našem zraku so po škodljivosti za telo med najhujšimi v Evropi.</p>
-    <button class="zrak-btn" id="zrakBtn" type="button" aria-expanded="false" aria-controls="now"><span id="zrakBtnTxt">Poglej zrak zdaj</span> <span class="arr" aria-hidden="true">↓</span></button>
+    <button class="zrak-btn" id="zrakBtn" type="button" aria-expanded="false" aria-controls="now"><span><span class="l1">Poglej zrak zdaj</span><span class="l2" id="zrakBtnTxt">Zadnjih 30 dni in stanje ta trenutek</span></span><span class="arr" aria-hidden="true">↓</span></button>
     <div class="now" id="now" aria-live="polite" hidden>
       <div class="wrap">
-        <div class="part">
-          <span class="lbl">Zrak v Novi Gorici zdaj</span>
-          <span class="pill" id="nowPill">…</span>
-          <span class="val" id="nowVal"></span>
-          <span class="meta" id="nowMeta">Nalagam meritve ARSO …</span>
-        </div>
         <div class="part m30" id="m30">
           <span class="lbl">Zadnjih 30 dni</span>
           <span class="cnt" id="cnt30"></span>
           <div class="strip" id="strip30" role="img" aria-label="Zadnjih 30 dni, en kvadratek je en dan"></div>
           <p class="tip30"><span id="tip30"></span> <a href="#sezona">Cela sezona ↓</a></p>
+        </div>
+        <div class="part">
+          <span class="lbl">Zrak v Novi Gorici zdaj</span>
+          <span class="pill" id="nowPill">…</span>
+          <span class="val" id="nowVal"></span>
+          <span class="meta" id="nowMeta">Nalagam meritve ARSO …</span>
         </div>
       </div>
     </div>
@@ -699,7 +699,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   function fmt(k){var d=parseK(k);return d.getDate()+'. '+(d.getMonth()+1)+'. ob '+String(d.getHours()).padStart(2,'0')+':00';}
   var LIVEMX=null, R30=null;
   var zBtn=document.getElementById('zrakBtn'), zPan=document.getElementById('now');
-  zBtn.addEventListener('click',function(){var o=zBtn.getAttribute('aria-expanded')==='true'; zBtn.setAttribute('aria-expanded',String(!o)); zPan.hidden=o;});
+  zBtn.addEventListener('click',function(){var o=zBtn.getAttribute('aria-expanded')==='true'; zBtn.setAttribute('aria-expanded',String(!o)); zPan.hidden=o; if(!o){setTimeout(function(){zPan.scrollIntoView({behavior:'smooth',block:'nearest'});},50);}});
   function showNow(latestK, latestV){
     var pill=document.getElementById('nowPill'), val=document.getElementById('nowVal'), meta=document.getElementById('nowMeta');
     var ure=Object.assign({},S.ure); if(latestK!=null) ure[latestK]=latestV;
@@ -749,7 +749,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     if(!n){ document.getElementById('m30').style.display='none'; return; }
     var w=function(k){return k===1?'slab dan':(k===2?'slaba dneva':(k===3||k===4?'slabi dnevi':'slabih dni'));};
     document.getElementById('cnt30').innerHTML='<b>'+bad+'</b> '+w(bad)+' od '+n+(n<30?' izmerjenih':'');
-    document.getElementById('zrakBtnTxt').innerHTML='<span class="l1"><b>'+bad+'</b> '+w(bad)+' od '+n+'</span><span class="sep"> · </span><span class="l2">Poglej zrak zdaj</span>';
+    document.getElementById('zrakBtnTxt').innerHTML='<b>'+bad+'</b> '+w(bad)+' od zadnjih '+n;
     document.getElementById('m30').style.display='';
     tip.textContent=base;
   }; R30();
