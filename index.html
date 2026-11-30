@@ -180,7 +180,21 @@ footer li{margin-bottom:6px}
 .draft{position:fixed;right:12px;bottom:12px;z-index:20;background:#7a2a1c;color:#fff;font-size:.75rem;font-weight:700;padding:6px 10px;border-radius:8px;opacity:.92}
 
 /* ŽIVO STANJE */
-.now{background:#0e1012;color:#eef0f1;border-bottom:1px solid #2a2f33}
+.now{background:rgba(14,16,18,.92);color:#eef0f1;border:1px solid #2a2f33;border-radius:16px;margin:16px 0 4px;max-width:900px}
+.now[hidden]{display:none}
+.now .wrap{padding-left:20px;padding-right:20px}
+.zrak-btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:1.02rem;font-weight:700;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:11px 20px;margin-top:22px;cursor:pointer;text-align:left}
+.zrak-btn:hover{border-color:#fff}
+.zrak-btn b{color:#ff6b57;font-size:1.2em}
+.zrak-btn .arr{transition:transform .2s}
+.zrak-btn[aria-expanded="true"] .arr{transform:rotate(180deg)}
+@media (max-width:640px){
+  .zrak-btn{display:flex;width:100%;justify-content:space-between;border-radius:14px;padding:12px 18px}
+  .zrak-btn .sep{display:none}
+  .zrak-btn .l1,.zrak-btn .l2{display:block}
+  .zrak-btn .l2{font-weight:600;font-size:.92rem;color:#cfd4d8;margin-top:2px}
+  .zrak-btn .arr{font-size:1.2rem}
+}
 .now .lbl{font-size:.82rem;color:#9aa3a9;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 .pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;border-radius:99px;padding:5px 14px;font-size:.95rem;background:#3a4046;color:#fff}
 .pill[data-l="0"]{background:#2f7d4f}.pill[data-l="1"]{background:#d9622b}.pill[data-l="2"]{background:#c8321e}.pill[data-l="3"]{background:#7d1f3d}
@@ -319,23 +333,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   </div>
 </nav>
 
-<div class="now" id="now" aria-live="polite">
-  <div class="wrap">
-    <div class="part">
-      <span class="lbl">Zrak v Novi Gorici zdaj</span>
-      <span class="pill" id="nowPill">…</span>
-      <span class="val" id="nowVal"></span>
-      <span class="meta" id="nowMeta">Nalagam meritve ARSO …</span>
-    </div>
-    <div class="part m30" id="m30">
-      <span class="lbl">Zadnjih 30 dni</span>
-      <span class="cnt" id="cnt30"></span>
-      <div class="strip" id="strip30" role="img" aria-label="Zadnjih 30 dni, en kvadratek je en dan"></div>
-      <p class="tip30"><span id="tip30"></span> <a href="#sezona">Cela sezona ↓</a></p>
-    </div>
-  </div>
-</div>
-
 <!-- 1. ŠOK -->
 <header class="hero">
   <canvas id="smoke" aria-hidden="true"></canvas>
@@ -343,6 +340,23 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="eyebrow">Nova Gorica · vsako zimo</div>
     <h1>Pozimi vdihavamo <span class="el">arzen</span> in <span class="el">krom</span>.</h1>
     <p class="lead">Univerza v Novi Gorici jih je našla v delcih, ki jih dihamo. Prihajajo iz dima, ko gori barvan in impregniran les. Delci v našem zraku so po škodljivosti za telo med najhujšimi v Evropi.</p>
+    <button class="zrak-btn" id="zrakBtn" type="button" aria-expanded="false" aria-controls="now"><span id="zrakBtnTxt">Poglej zrak zdaj</span> <span class="arr" aria-hidden="true">↓</span></button>
+    <div class="now" id="now" aria-live="polite" hidden>
+      <div class="wrap">
+        <div class="part">
+          <span class="lbl">Zrak v Novi Gorici zdaj</span>
+          <span class="pill" id="nowPill">…</span>
+          <span class="val" id="nowVal"></span>
+          <span class="meta" id="nowMeta">Nalagam meritve ARSO …</span>
+        </div>
+        <div class="part m30" id="m30">
+          <span class="lbl">Zadnjih 30 dni</span>
+          <span class="cnt" id="cnt30"></span>
+          <div class="strip" id="strip30" role="img" aria-label="Zadnjih 30 dni, en kvadratek je en dan"></div>
+          <p class="tip30"><span id="tip30"></span> <a href="#sezona">Cela sezona ↓</a></p>
+        </div>
+      </div>
+    </div>
 
     <div class="figs">
       <div class="fig">
@@ -617,7 +631,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <li>Novica MONG ne navaja koncentracij ali deležev virov za raziskavo UNG. Ko dobimo polno poročilo, dodamo graf.</li>
         <li>Kdo lahko sprejme posamezen ukrep je naša presoja. Besedila ljubljanskega odloka nismo mogli prebrati v celoti, pristojnosti redarstva pa še nismo preverili.</li>
         <li>Številke drugih mest so povzete po navedenih virih.</li>
-        <li>Vse meritve so urne meritve PM2,5 na postaji ARSO NG Grčna. Vrstica na vrhu pokaže ČIST ali SLAB glede na najslabšo uro današnjega dne, poleg tega pa zadnjih 30 dni, kjer je dan slab, če je vsaj ena urna meritev presegla 15 µg/m³. V pregledu sezone je dan privzeto slab, če je vsaj ena urna meritev presegla 15 µg/m³. Ta vrednost je priporočilo Svetovne zdravstvene organizacije, ki je sicer določeno za 24-urno povprečje, zato je ta prikaz strožji od uradnega merila. Z gumbom »Povprečje dneva (SZO)« vidiš tudi uradno merilo. Zakonske meje EU so višje (dnevna meja od leta 2030: 25 µg/m³ kot povprečje). Prikazujemo sezone od 2025/26 naprej.</li>
+        <li>Vse meritve so urne meritve PM2,5 na postaji ARSO NG Grčna. Gumb pod naslovom odpre okvir, ki pokaže ČIST ali SLAB glede na najslabšo uro današnjega dne, poleg tega pa zadnjih 30 dni, kjer je dan slab, če je vsaj ena urna meritev presegla 15 µg/m³. V pregledu sezone je dan privzeto slab, če je vsaj ena urna meritev presegla 15 µg/m³. Ta vrednost je priporočilo Svetovne zdravstvene organizacije, ki je sicer določeno za 24-urno povprečje, zato je ta prikaz strožji od uradnega merila. Z gumbom »Povprečje dneva (SZO)« vidiš tudi uradno merilo. Zakonske meje EU so višje (dnevna meja od leta 2030: 25 µg/m³ kot povprečje). Prikazujemo sezone od 2025/26 naprej.</li>
         <li>Obrazec za podporo še ne shranjuje ničesar. Facebook stran in Instagram profil še ne obstajata.</li>
       </ul>
     </div>
@@ -684,6 +698,8 @@ a,button{-webkit-tap-highlight-color:transparent}
   function dayOf(k){var p=k.split(' '); if(p[1]==='00:00'){var t=new Date(p[0]+'T12:00:00Z'); t.setUTCDate(t.getUTCDate()-1); return t.toISOString().slice(0,10);} return p[0];}
   function fmt(k){var d=parseK(k);return d.getDate()+'. '+(d.getMonth()+1)+'. ob '+String(d.getHours()).padStart(2,'0')+':00';}
   var LIVEMX=null, R30=null;
+  var zBtn=document.getElementById('zrakBtn'), zPan=document.getElementById('now');
+  zBtn.addEventListener('click',function(){var o=zBtn.getAttribute('aria-expanded')==='true'; zBtn.setAttribute('aria-expanded',String(!o)); zPan.hidden=o;});
   function showNow(latestK, latestV){
     var pill=document.getElementById('nowPill'), val=document.getElementById('nowVal'), meta=document.getElementById('nowMeta');
     var ure=Object.assign({},S.ure); if(latestK!=null) ure[latestK]=latestV;
@@ -733,6 +749,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     if(!n){ document.getElementById('m30').style.display='none'; return; }
     var w=function(k){return k===1?'slab dan':(k===2?'slaba dneva':(k===3||k===4?'slabi dnevi':'slabih dni'));};
     document.getElementById('cnt30').innerHTML='<b>'+bad+'</b> '+w(bad)+' od '+n+(n<30?' izmerjenih':'');
+    document.getElementById('zrakBtnTxt').innerHTML='<span class="l1"><b>'+bad+'</b> '+w(bad)+' od '+n+'</span><span class="sep"> · </span><span class="l2">Poglej zrak zdaj</span>';
     document.getElementById('m30').style.display='';
     tip.textContent=base;
   }; R30();
@@ -750,6 +767,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       for(var i=0;i<first;i++){var e=document.createElement('div');e.className='d x';g.appendChild(e);}
       for(var d=1;d<=dim;d++){
         var k=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'), v=DV[k], c=document.createElement('div'); c.className='d';
+        if(new Date(y,m-1,d)>now){ c.className='d x'; g.appendChild(c); continue; }
         if(v!=null){c.dataset.l=v>15?2:0; n++; if(v>15) over15++; if(worst==null||v>worst){worst=v;worstD=k;}}
         c.title=d+'. '+m+'. '+y+': '+(v==null?'ni meritve':(MODE==='max'?'najslabša ura ':'povprečje dneva ')+v+' µg/m³, '+(v>15?(Math.round(v/15*10)/10+'').replace('.',',')+'× nad priporočilom SZO':'pod priporočilom SZO')); c.tabIndex=-1;
         c.addEventListener('mouseenter',function(){document.getElementById('tip').textContent=this.title;});
