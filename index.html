@@ -337,6 +337,9 @@ section,header{scroll-margin-top:54px}
 .podpore{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
 .podpore b{font-size:2.2rem;line-height:1;color:var(--red-ink);font-variant-numeric:tabular-nums}
 .podpri{display:inline-flex;align-items:center;gap:10px;margin-top:4px;padding:12px 16px;border-radius:12px;background:var(--red-soft);border:1px solid var(--red);color:var(--ink);text-decoration:none;font-weight:700}
+.podpis-box{background:var(--surface);border:1px solid var(--red);border-radius:var(--radius);padding:24px;margin-top:22px;scroll-margin-top:76px;max-width:720px}
+@media (max-width:640px){.podpis-box{padding:18px}}
+.podpis-box h3{margin:0 0 8px;font-size:1.35rem}
 .podpri b{color:var(--red-ink);font-size:1.15rem}
 .signup .ok{color:#7fd39a;font-weight:700}
 .fab-top{position:fixed;right:16px;bottom:16px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid #3a4046;background:rgba(22,25,28,.92);color:#fff;font:inherit;font-size:1.25rem;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s,bottom .25s}
@@ -613,7 +616,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="eyebrow">Kaj zahtevamo</div>
     <h2>Pet ukrepov, ki so drugje že delovali</h2>
     <p class="lead">Ne izmišljujemo si novih rešitev. Vsak ukrep je preizkušen v mestu, ki je imelo enak problem, in ima izmerjen rezultat. Pri vsakem piše, kdo ga lahko sprejme.</p>
-    <p><a class="podpri" href="#korak" id="podpriLink"><span>Podpore do zdaj: <b class="stPod">…</b></span> <span>· Podpri tudi ti ↓</span></a></p>
+    <p><a class="podpri" href="#podpis" id="podpriLink"><span>Podpore do zdaj: <b class="stPod">…</b></span> <span>· Podpri tudi ti ↓</span></a></p>
 
     <div class="demands">
       <article class="demand">
@@ -643,6 +646,19 @@ a,button{-webkit-tap-highlight-color:transparent}
       </article>
     </div>
     <p class="src" style="margin-top:14px">Načrte za kakovost zraka v Sloveniji izdaja vlada z odlokom (zgledi: <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2682/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-maribor" target="_blank" rel="noopener">Maribor</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2681/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-celje" target="_blank" rel="noopener">Celje</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2683/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-kranj" target="_blank" rel="noopener">Kranj</a>). Za Novo Gorico takega odloka nismo našli. Popolna prepoved trdnih goriv v Krakovu je bila sklep regionalne skupščine, ne mesta.</p>
+    <div class="podpis-box" id="podpis">
+      <h3>Podpiram teh 5 zahtev</h3>
+      <p>Več ljudi kot podpre, težje je občini reči ne. V Krakovu je 96 % od 4.800 mnenj v javni obravnavi podprlo prepoved in ta je obveljala.</p>
+      <p class="podpore"><span>Podpore do zdaj:</span> <b class="stPod">…</b></p>
+      <form class="signup" id="signup" novalidate>
+        <label for="em">Tvoj e-naslov</label>
+        <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="ime@primer.si" required>
+        <input class="hp" type="text" id="web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="chk"><input type="checkbox" id="c1" required> Podpiram zahteve. Moj e-naslov se uporabi samo za štetje podpore, za nič drugega.</label>
+        <button class="btn red" type="submit" id="podpisBtn">Podpiram</button>
+        <p class="note" id="signupMsg" aria-live="polite">En e-naslov šteje enkrat. Potrditveni e-mail ni potreben.</p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -655,7 +671,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <p class="lead">Izberi, kar velja zate.</p>
     <div class="choices">
       <button class="choice" type="button" aria-expanded="false" aria-controls="p-pomagam" data-panel="p-pomagam">
-        <span class="ico" aria-hidden="true">📣</span><b>Podpri zahteve</b><span>Deli stran in pritisni na občino</span>
+        <span class="ico" aria-hidden="true">📣</span><b>Povej naprej</b><span>Deli stran s sosedi in prijatelji</span>
       </button>
       <button class="choice" type="button" aria-expanded="false" aria-controls="p-kurim" data-panel="p-kurim">
         <span class="ico" aria-hidden="true">🔥</span><b>Če kuriš na drva</b><span>Tako bo manj dima</span>
@@ -665,27 +681,16 @@ a,button{-webkit-tap-highlight-color:transparent}
       </button>
     </div>
 
-    <div class="panel" id="p-pomagam" role="region" aria-label="Podpri zahteve">
-      <h3>Podpri zahteve občini</h3>
-      <p>Več ljudi kot podpre, težje je občini reči ne. V Krakovu je 96 % od 4.800 mnenj v javni obravnavi podprlo prepoved in ta je obveljala.</p>
-      <p class="podpore"><span>Podpore do zdaj:</span> <b class="stPod">…</b></p>
-      <form class="signup" id="signup" novalidate>
-        <label for="em">Tvoj e-naslov</label>
-        <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="ime@primer.si" required>
-        <input class="hp" type="text" id="web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="chk"><input type="checkbox" id="c1" required> Podpiram zahteve. Moj e-naslov se uporabi samo za štetje podpore, za nič drugega.</label>
-        <button class="btn red" type="submit" id="podpisBtn">Podpiram</button>
-        <p class="note" id="signupMsg" aria-live="polite">En e-naslov šteje enkrat. Potrditveni e-mail ni potreben.</p>
-      </form>
-      <h3 style="margin-top:22px">Sledi opozorilom o slabem zraku</h3>
-      <p>Pripravljamo Facebook stran in Instagram profil. Ko bo zrak v Novi Gorici slab, bomo tam objavili opozorilo z izmerjeno vrednostjo.</p>
-      <p class="social"><a class="btn dark" href="#" aria-disabled="true" title="Povezava bo dodana, ko bo stran ustvarjena">Facebook</a> <a class="btn dark" href="#" aria-disabled="true" title="Povezava bo dodana, ko bo profil ustvarjen">Instagram</a> <span class="assume" title="Facebook stran in Instagram profil še ne obstajata.">osnutek</span></p>
-      <h3 style="margin-top:22px">Pošlji naprej</h3>
+    <div class="panel" id="p-pomagam" role="region" aria-label="Povej naprej">
+      <h3>Pošlji naprej</h3>
       <div class="share">
         <textarea id="shareText" rows="3" readonly>Ste vedeli, da pozimi v Novi Gorici vdihavamo arzen in krom iz dima? Delci pri nas so med najškodljivejšimi v Evropi. Poglejte dokaze in kaj lahko naredimo: https://zraknovagorica.si</textarea>
         <button class="btn dark" type="button" id="copyBtn">Kopiraj</button>
       </div>
       <p class="note" id="copyMsg" aria-live="polite"></p>
+      <h3 style="margin-top:22px">Sledi opozorilom o slabem zraku</h3>
+      <p>Pripravljamo Facebook stran in Instagram profil. Ko bo zrak v Novi Gorici slab, bomo tam objavili opozorilo z izmerjeno vrednostjo.</p>
+      <p class="social"><a class="btn dark" href="#" aria-disabled="true" title="Povezava bo dodana, ko bo stran ustvarjena">Facebook</a> <a class="btn dark" href="#" aria-disabled="true" title="Povezava bo dodana, ko bo profil ustvarjen">Instagram</a> <span class="assume" title="Facebook stran in Instagram profil še ne obstajata.">osnutek</span></p>
     </div>
 
     <div class="panel" id="p-kurim" role="region" aria-label="Pravilno kurjenje">
@@ -809,21 +814,20 @@ a,button{-webkit-tap-highlight-color:transparent}
   fetch('/api/podpis').then(function(r){return r.json();}).then(function(j){if(j&&j.stevilo!=null) stPod(j.stevilo); else document.getElementById('podpriLink').querySelector('span').textContent='Podpri zahteve.';}).catch(function(){document.getElementById('podpriLink').querySelector('span').textContent='Podpri zahteve.';});
   // gumb Na vrh + lepljiv gumb Podpiram
   var SIGNED=false; try{SIGNED=localStorage.getItem('podpisano')==='1';}catch(e){}
-  var fab=document.getElementById('fabTop'), stk=document.getElementById('stickySign'), pan=document.getElementById('p-pomagam'), kor=document.getElementById('korak'), dok=document.getElementById('dokazi');
+  var fab=document.getElementById('fabTop'), stk=document.getElementById('stickySign'), pan=document.getElementById('podpis'), kor=document.getElementById('korak'), dok=document.getElementById('dokazi');
   function inView(el){if(!el)return false;var r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;}
   function upd(){
     var y=scrollY, H=innerHeight;
     fab.classList.toggle('on', y>H*1.2);
-    var showS=!SIGNED && dok && dok.getBoundingClientRect().top<H*0.5 && !inView(kor) && !(pan.classList.contains('open')&&inView(pan));
+    var showS=!SIGNED && dok && dok.getBoundingClientRect().top<H*0.5 && !inView(kor) && !inView(pan);
     stk.classList.toggle('on', showS);
   }
   addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
   fab.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});
   stk.addEventListener('click',function(){document.getElementById('podpriLink').click();});
   document.getElementById('podpriLink').addEventListener('click',function(e){
-    var c=document.querySelector('.choice[data-panel="p-pomagam"]'); if(!c) return; e.preventDefault();
-    if(c.getAttribute('aria-expanded')!=='true') c.click();
-    document.getElementById('p-pomagam').scrollIntoView({behavior:'smooth',block:'start'});
+    e.preventDefault(); document.getElementById('podpis').scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){document.getElementById('em').focus({preventScroll:true});},600);
   });
 
   document.querySelectorAll('a[aria-disabled=true]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
