@@ -280,15 +280,25 @@ section.hist{padding:56px 0}
 .legend.top{margin:0 0 14px;font-size:.95rem;color:#e6e8ea}
 .legend.top i{width:14px;height:14px}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px}
-.ctrl .seasons,.ctrl .metoda{margin:0}
+.ctrl .seasons{margin:0}
 .kako{margin-top:16px}
 .kako summary{cursor:pointer;color:#dfe3e6;font-weight:600;font-size:.92rem}
 .kako p{margin:8px 0 0;font-size:.85rem}
-.metoda{display:inline-flex;flex-wrap:wrap;border:1px solid #3a4046;border-radius:22px;padding:3px;margin:14px 0 8px}
-.metoda button{font:inherit;font-size:.85rem;background:transparent;color:#dfe3e6;border:0;border-radius:99px;padding:6px 12px;cursor:pointer}
-.metoda button[aria-pressed="true"]{background:#c8321e;color:#fff;font-weight:700}
-.now .metoda.m30{display:flex;width:max-content;max-width:100%;margin:8px 0 10px}
-.now .metoda.m30 button{font-size:.8rem;padding:5px 11px}
+.metoda{display:block;margin:14px 0 10px;max-width:520px}
+.metoda .mq{display:block;font-size:.85rem;font-weight:700;color:#e6e8ea;margin:0 0 8px}
+.metoda .mq small{font-weight:400;color:#9aa3a9;font-size:inherit}
+.metoda .mopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.metoda button{position:relative;font:inherit;text-align:left;background:#1c2125;color:#dfe3e6;border:1.5px solid #4a5258;border-radius:12px;padding:10px 12px 10px 38px;cursor:pointer;line-height:1.25;transition:border-color .15s,background .15s,transform .15s;-webkit-tap-highlight-color:transparent}
+.metoda button::before{content:"";position:absolute;left:12px;top:12px;width:16px;height:16px;border-radius:50%;border:2px solid #8a9399;box-sizing:border-box}
+.metoda button b{display:block;font-size:.9rem;font-weight:700}
+.metoda button small{display:block;font-size:.76rem;color:#9aa3a9;margin-top:2px}
+.metoda button:hover{border-color:#ff7a63;background:#22282c}
+.metoda button:active{transform:scale(.98)}
+.metoda button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.metoda button[aria-pressed="true"]{border-color:#ef5a43;background:rgba(200,50,30,.18);color:#fff}
+.metoda button[aria-pressed="true"]::before{border-color:#ef5a43;background:radial-gradient(circle,#ef5a43 0 4px,transparent 5px)}
+.metoda button[aria-pressed="true"] small{color:#ffd2ca}
+.now .metoda.m30{margin:8px 0 12px}
 .mexp{margin:0 0 10px;font-size:.85rem;color:#b9c0c5}
 .hsum{display:flex;gap:10px 26px;flex-wrap:wrap;margin-bottom:16px}
 .hsum div b{display:block;font-size:1.9rem;line-height:1.1;color:#fff}
@@ -422,7 +432,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       <div class="wrap">
         <div class="part m30" id="m30">
           <span class="lbl">Zadnjih 30 dni</span>
-          <div class="metoda m30" id="metoda30" role="group" aria-label="Kdaj je dan slab?"><button type="button" data-m="max" aria-pressed="true">Najslabša ura</button><button type="button" data-m="avg" aria-pressed="false">Povprečje dneva (SZO)</button></div>
+          <div class="metoda m30" id="metoda30" role="group" aria-label="Kdaj je dan slab?"><span class="mq">Kdaj je dan slab? <small>Izberi:</small></span><span class="mopts"><button type="button" data-m="max" aria-pressed="true"><b>Najslabša ura</b><small>vsaj ena ura nad 15</small></button><button type="button" data-m="avg" aria-pressed="false"><b>Povprečje dneva</b><small>povprečje nad 15 (SZO)</small></button></span></div>
           <span class="cnt" id="cnt30"></span>
           <div class="strip" id="strip30" role="img" aria-label="Zadnjih 30 dni, en kvadratek je en dan"></div>
           <p class="tip30"><span id="tip30"></span> <a href="#sezona">Cela sezona ↓</a></p>
@@ -553,8 +563,8 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="legend top"><span><i style="background:#2f7d4f"></i>čist zrak</span><span><i style="background:#c8321e"></i>slab zrak</span><span><i style="background:#3a4046"></i>ni meritve</span></div>
     <div class="ctrl">
       <div class="seasons" id="seasons" role="group" aria-label="Izberi sezono"></div>
-      <div class="metoda" id="metoda" role="group" aria-label="Kdaj je dan slab?"><button type="button" data-m="max" aria-pressed="true">Najslabša ura</button><button type="button" data-m="avg" aria-pressed="false">Povprečje dneva (SZO)</button></div>
     </div>
+      <div class="metoda" id="metoda" role="group" aria-label="Kdaj je dan slab?"><span class="mq">Kdaj je dan slab? <small>Izberi:</small></span><span class="mopts"><button type="button" data-m="max" aria-pressed="true"><b>Najslabša ura</b><small>vsaj ena ura nad 15</small></button><button type="button" data-m="avg" aria-pressed="false"><b>Povprečje dneva</b><small>povprečje nad 15 (SZO)</small></button></span></div>
     <p class="mexp" id="mexp"></p>
     <div class="cal" id="cal"></div>
     <div class="tip" id="tip">Tapni kvadratek za podrobnosti.</div>
