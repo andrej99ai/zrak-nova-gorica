@@ -241,7 +241,8 @@ footer li{margin-bottom:6px}
 .now-wrap{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1),opacity .4s ease;max-width:900px}
 .now-wrap>.now-in{overflow:hidden;min-height:0}
 .now-wrap.open{grid-template-rows:1fr;opacity:1}
-.now-wrap .now{margin-top:12px}
+.now-wrap .now{margin-top:26px}
+.zrak-btn[aria-expanded="true"]{display:none}
 .figs{scroll-margin-top:76px}
 .now .strip .d{transform:scaleY(0);transform-origin:bottom;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 .now-wrap.open .now .strip .d{transform:scaleY(1)}
@@ -252,7 +253,7 @@ footer li{margin-bottom:6px}
 .now-foot .znext{background:#fff;color:#111;border:0}
 @media (prefers-reduced-motion:reduce){.zrak-btn,.zrak-btn .arr,.zrak-btn .live::after{animation:none}.now-wrap{transition:none}.now .strip .d{transition:none}}
 @media (max-width:640px){.zrak-btn{padding:14px 14px 14px 16px;gap:4px 12px}.zrak-btn .l1{font-size:1.18rem}.zrak-btn .arr{width:42px;height:42px}.zrak-btn .mini{max-width:none}.now-foot button{flex:1;justify-content:center}}
-.now .lbl{font-size:.82rem;color:#9aa3a9;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.now .lbl{font-size:.92rem;color:#ff8a73;text-transform:uppercase;letter-spacing:.07em;font-weight:800;border-left:3px solid #ef5a43;padding-left:10px;line-height:1.2}
 .pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;border-radius:99px;padding:5px 14px;font-size:.95rem;background:#3a4046;color:#fff}
 .pill[data-l="0"]{background:#2f7d4f}.pill[data-l="1"]{background:#d9622b}.pill[data-l="2"]{background:#c8321e}.pill[data-l="3"]{background:#7d1f3d}
 .now .val{font-size:1.05rem}.now .val b{font-size:1.35rem}
@@ -317,7 +318,7 @@ section.hist{padding:56px 0}
 @media (max-width:900px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){
   .now .wrap{grid-template-columns:1fr;gap:12px}
-  .now .part+.part{border-left:0;padding-left:0;border-top:1px solid #2a2f33;padding-top:10px}
+  .now .part+.part{border-left:0;padding-left:0;border-top:1px solid #3a4046;padding-top:18px;margin-top:8px}
   .strip{max-width:none}
   .strip .d{height:18px}
   .cal{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -428,7 +429,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <h1>V Novi Gorici vsako zimo vdihavamo <span class="el">arzen</span> in <span class="el">krom</span>.</h1>
     <p class="lead">Univerza v Novi Gorici jih je našla v delcih, ki jih dihamo. Prihajajo iz dima, ko gori barvan in impregniran les. Delci v našem zraku so po škodljivosti za telo med najhujšimi v Evropi.</p>
     <button class="zrak-btn" id="zrakBtn" type="button" aria-expanded="false" aria-controls="now"><span class="zb-main"><span class="zb-top"><span class="live" aria-hidden="true"></span>V živo · meritve ARSO</span><span class="l1">Poglej zrak zdaj</span><span class="mini" id="zbMini" aria-hidden="true"></span><span class="l2" id="zrakBtnTxt">Zadnjih 30 dni in stanje ta trenutek</span></span><span class="zb-cta"><span class="arr" aria-hidden="true">↓</span><span id="zbHint">Tapni</span></span></button>
-    <div class="now-wrap" id="nowWrap" inert><div class="now-in"><div class="now" id="now" aria-live="polite">
+    <div class="now-wrap" id="nowWrap" inert><div class="now-in"><div class="now" id="now" aria-live="polite" tabindex="-1" style="outline:none">
       <div class="wrap">
         <div class="part m30" id="m30">
           <span class="lbl">Zadnjih 30 dni</span>
@@ -841,7 +842,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   function zSet(open, scrollTo){
     zBtn.setAttribute('aria-expanded',String(open)); zWrap.classList.toggle('open',open); zWrap.inert=!open; zHint.textContent=open?'Zapri':'Tapni';
     zWrap.querySelectorAll('.strip .d').forEach(function(d,i){d.style.transitionDelay=open?(250+i*28)+'ms':'0ms';});
-    if(open){ zCount(); setTimeout(function(){zWrap.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});},420); }
+    if(open){ zCount(); zPan.focus({preventScroll:true}); setTimeout(function(){zWrap.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});},420); }
     else if(scrollTo){ setTimeout(function(){scrollTo.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});},RM?0:620); }
   }
   zBtn.addEventListener('click',function(){zSet(zBtn.getAttribute('aria-expanded')!=='true');});
