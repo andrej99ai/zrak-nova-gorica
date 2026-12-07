@@ -256,7 +256,7 @@ footer li{margin-bottom:6px}
 .now .lbl{font-size:.92rem;color:#ff8a73;text-transform:uppercase;letter-spacing:.07em;font-weight:800;border-left:3px solid #ef5a43;padding-left:10px;line-height:1.2}
 .pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;border-radius:99px;padding:5px 14px;font-size:.95rem;background:#3a4046;color:#fff}
 .pill[data-l="0"]{background:#2f7d4f}.pill[data-l="1"]{background:#d9622b}.pill[data-l="2"]{background:#c8321e}.pill[data-l="3"]{background:#7d1f3d}
-.now .val{font-size:1.05rem}.now .val b{font-size:1.35rem}
+.now .val{font-size:1.05rem}.now .val .mxd{display:block;font-size:.85rem;color:#9aa3a9;margin-top:4px}.now .val .mxd b{font-size:1rem;color:#dfe3e6}.now .val b{font-size:1.35rem}
 .now .meta{font-size:.82rem;color:#9aa3a9}
 .now .meta a{color:#ff9a86}
 .now .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 34px;align-items:start;padding-top:12px;padding-bottom:12px}
@@ -740,7 +740,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <li>Novica MONG ne navaja koncentracij ali deležev virov za raziskavo UNG. Ko dobimo polno poročilo, dodamo graf.</li>
         <li>Kdo lahko sprejme posamezen ukrep je naša presoja. Besedila ljubljanskega odloka nismo mogli prebrati v celoti, pristojnosti redarstva pa še nismo preverili.</li>
         <li>Številke drugih mest so povzete po navedenih virih.</li>
-        <li>Vse meritve so urne meritve PM2,5 na postaji ARSO NG Grčna. Gumb pod naslovom odpre okvir, ki pokaže ČIST ali SLAB glede na najslabšo uro današnjega dne, poleg tega pa zadnjih 30 dni, kjer je dan privzeto slab, če je vsaj ena urna meritev presegla 15 µg/m³; z gumbom lahko preklopiš na povprečje dneva (SZO), izbira velja tudi za pregled sezone. V pregledu sezone je dan privzeto slab, če je vsaj ena urna meritev presegla 15 µg/m³. Ta vrednost je priporočilo Svetovne zdravstvene organizacije, ki je sicer določeno za 24-urno povprečje, zato je ta prikaz strožji od uradnega merila. Z gumbom »Povprečje dneva (SZO)« vidiš tudi uradno merilo. Zakonske meje EU so višje (dnevna meja od leta 2030: 25 µg/m³ kot povprečje). Prikazujemo sezone od 2025/26 naprej.</li>
+        <li>Vse meritve so urne meritve PM2,5 na postaji ARSO NG Grčna. Gumb pod naslovom odpre okvir, ki pokaže ČIST ali SLAB glede na zadnjo urno meritev (ČIST do 15 µg/m³) in najvišjo uro današnjega dne, poleg tega pa zadnjih 30 dni, kjer je dan privzeto slab, če je vsaj ena urna meritev presegla 15 µg/m³; z gumbom lahko preklopiš na povprečje dneva (SZO), izbira velja tudi za pregled sezone. V pregledu sezone je dan privzeto slab, če je vsaj ena urna meritev presegla 15 µg/m³. Ta vrednost je priporočilo Svetovne zdravstvene organizacije, ki je sicer določeno za 24-urno povprečje, zato je ta prikaz strožji od uradnega merila. Z gumbom »Povprečje dneva (SZO)« vidiš tudi uradno merilo. Zakonske meje EU so višje (dnevna meja od leta 2030: 25 µg/m³ kot povprečje). Prikazujemo sezone od 2025/26 naprej.</li>
         <li>Obrazec za podporo shrani samo e-naslov in čas podpisa v zaščiteno bazo (Upstash, strežnik v EU). En e-naslov šteje enkrat. Potrditvenega e-maila zaenkrat ni, zato števec ne more izključiti vsakega izmišljenega naslova. Facebook stran in Instagram profil še ne obstajata.</li>
       </ul>
     </div>
@@ -859,9 +859,9 @@ a,button{-webkit-tap-highlight-color:transparent}
     if(!last){ pill.textContent='ni podatkov'; val.textContent=''; meta.innerHTML='Zadnja meritev trenutno ni dosegljiva. Trenutne meritve: <a href="https://www.arso.gov.si/zrak/kakovost%20zraka/podatki/" target="_blank" rel="noopener">ARSO</a>.'; return; }
     var lt=parseK(last), danes=dayOf(last), mx=null;
     keys.forEach(function(k){ if(dayOf(k)===danes && (mx==null||ure[k]>mx)) mx=ure[k]; });
-    var slab=mx>15; LIVEMX={d:danes,v:mx}; if(R30) R30();
+    var slab=ure[last]>15; LIVEMX={d:danes,v:mx}; if(R30) R30();
     pill.dataset.l=slab?2:0; pill.textContent=slab?'SLAB':'ČIST';
-    val.innerHTML='<b>'+ure[last]+'</b> µg/m³ PM2,5 · zadnja ura'+(mx>ure[last]?' · danes najvišja <b>'+mx+'</b>':'');
+    val.innerHTML='<b>'+ure[last]+'</b> µg/m³ PM2,5 · zadnja ura'+(mx>ure[last]?'<span class="mxd">danes najvišja: <b>'+mx+'</b> µg/m³</span>':'');
     var stale=(Date.now()-lt)>6*36e5;
     meta.innerHTML='ARSO, NG Grčna, '+fmt(last)+(stale?' · <b>meritev je starejša od 6 ur</b>':'');
   }
