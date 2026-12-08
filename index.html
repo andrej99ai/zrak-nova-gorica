@@ -75,6 +75,7 @@ nav.top .cta{background:var(--red);color:#fff;padding:5px 12px;border-radius:99p
 .hero .eyebrow{color:#ff8a75}
 .hero h1{font-size:clamp(2.3rem,7vw,4.6rem);max-width:14ch;letter-spacing:-.02em}
 .hero h1 .el{color:#ff6a52;white-space:nowrap}
+.hero h1 .skull{display:inline-block;margin-left:.18em;font-size:.85em;vertical-align:.02em}
 .hero .lead{color:#cfd4d8;font-size:1.2rem}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:36px 0 12px;max-width:900px}
 .fig{border-left:3px solid #ff6a52;padding:4px 0 4px 16px}
@@ -429,7 +430,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <header class="hero">
   <canvas id="smoke" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h1>V Novi Gorici vsako zimo vdihavamo <span class="el">arzen</span> in <span class="el">krom</span>.</h1>
+    <h1>V Novi Gorici vsako zimo vdihavamo <span class="el">arzen</span> in <span class="el">krom</span>.<span class="skull" aria-hidden="true">☠️</span></h1>
     <p class="lead">Univerza v Novi Gorici jih je našla v delcih, ki jih dihamo. Prihajajo iz dima, ko gori barvan in impregniran les. Delci v našem zraku so po škodljivosti za telo med najhujšimi v Evropi.</p>
     <button class="zrak-btn" id="zrakBtn" type="button" aria-expanded="false" aria-controls="now"><span class="zb-main"><span class="zb-top"><span class="live" aria-hidden="true"></span>V živo · meritve ARSO</span><span class="l1">Poglej zrak zdaj</span><span class="mini" id="zbMini" aria-hidden="true"></span><span class="l2" id="zrakBtnTxt">Zadnjih 30 dni in stanje ta trenutek</span></span><span class="zb-cta"><span class="arr" aria-hidden="true">↓</span><span id="zbHint">Tapni</span></span></button>
     <div class="now-wrap" id="nowWrap" inert><div class="now-in"><div class="now" id="now" aria-live="polite" tabindex="-1" style="outline:none">
