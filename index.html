@@ -340,6 +340,10 @@ section,header{scroll-margin-top:54px}
 .podpri{display:inline-flex;align-items:center;gap:10px;margin-top:4px;padding:12px 16px;border-radius:12px;background:var(--red-soft);border:1px solid var(--red);color:var(--ink);text-decoration:none;font-weight:700}
 .podpis-box{background:var(--surface);border:1px solid var(--red);border-radius:var(--radius);padding:24px;margin-top:22px;scroll-margin-top:76px;max-width:720px}
 @media (max-width:640px){.podpis-box{padding:18px}}
+.pz{list-style:none;counter-reset:pz;margin:6px 0 6px;padding:0;display:grid;gap:8px}
+.pz li{counter-increment:pz;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-weight:600;line-height:1.35}
+.pz li::before{content:counter(pz);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:.85rem;font-weight:800}
+.pz-more{margin:0 0 14px;font-size:.9rem}.pz-more a{color:#ff9a86}
 .podpis-box h3{margin:0 0 8px;font-size:1.35rem}
 .podpri b{color:var(--red-ink);font-size:1.15rem}
 .signup .ok{color:#7fd39a;font-weight:700}
@@ -649,6 +653,8 @@ a,button{-webkit-tap-highlight-color:transparent}
     <p class="src" style="margin-top:14px">Načrte za kakovost zraka v Sloveniji izdaja vlada z odlokom (zgledi: <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2682/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-maribor" target="_blank" rel="noopener">Maribor</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2681/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-celje" target="_blank" rel="noopener">Celje</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2683/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-kranj" target="_blank" rel="noopener">Kranj</a>). Za Novo Gorico takega odloka nismo našli. Popolna prepoved trdnih goriv v Krakovu je bila sklep regionalne skupščine, ne mesta.</p>
     <div class="podpis-box" id="podpis">
       <h3>Podpiram teh 5 zahtev</h3>
+      <ol class="pz"><li>Načrt za kakovost zraka za Novo Gorico</li><li>Rok za zamenjavo starih peči in konec odprtih kaminov</li><li>Nadzor nad kurjenjem odpadnega in barvanega lesa</li><li>Daljinsko ogrevanje ima prednost pred drvmi</li><li>Občinska sredstva za menjavo starih peči</li></ol>
+      <p class="pz-more"><a href="#zahteve">Preberi podrobnosti zahtev ↑</a></p>
       <p>Več ljudi kot podpre, težje je občini reči ne. V Krakovu je 96 % od 4.800 mnenj v javni obravnavi podprlo prepoved in ta je obveljala.</p>
       <p class="podpore"><span>Podpore do zdaj:</span> <b class="stPod">…</b></p>
       <form class="signup" id="signup" novalidate>
