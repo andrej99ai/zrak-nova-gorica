@@ -192,6 +192,8 @@ details.card.arso>summary .yr{color:var(--red-ink)}
 .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:26px 0}
 .choice{font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:var(--radius);padding:20px;cursor:pointer;transition:border-color .15s,transform .15s}
 .choice:hover{border-color:var(--red);transform:translateY(-2px)}
+a.choice{text-decoration:none}
+.choice.main{border-color:var(--red);background:var(--red-soft)}
 .choice[aria-expanded="true"]{border-color:var(--red);background:var(--red-soft)}
 .choice .ico{font-size:1.8rem}
 .choice b{display:block;font-size:1.15rem;margin:8px 0 4px}
@@ -350,6 +352,8 @@ section,header{scroll-margin-top:54px}
 .pz li{counter-increment:pz;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-weight:600;line-height:1.35}
 .pz li::before{content:counter(pz);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:.85rem;font-weight:800}
 .pz-t{font-weight:600;font-size:1.05rem;margin:4px 0 6px}
+.pz-more .podpore{display:inline;margin:0}.pz-more .podpore b{font-size:1.25rem}
+@media (max-width:640px){.podpis-box{padding:14px 16px;margin-top:16px}.podpis-box h3{font-size:1.2rem;margin-bottom:4px}.pz-t{font-size:.98rem;line-height:1.4}.pz-more{margin-bottom:8px}.podpis-box .signup{gap:7px}.podpis-box .signup input[type=email]{padding:10px 12px}.podpis-box .note{margin:0;font-size:.8rem}}
 .pz-more{margin:0 0 14px;font-size:.9rem}.pz-more a{color:#ff9a86}
 .podpis-box h3{margin:0 0 8px;font-size:1.35rem}
 .podpri b{color:var(--red-ink);font-size:1.15rem}
@@ -433,7 +437,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       <li><a href="#sezona">Sezona</a></li>
       <li><a href="#obljube">Obljube</a></li>
       <li><a href="#zahteve">Zahteve</a></li>
-      <li><a class="cta" href="#korak">Ukrepaj</a></li>
+      <li><a class="cta" href="#podpis" id="navUkrepaj">Podpiši</a></li>
     </ul>
   </div>
 </nav>
@@ -668,16 +672,14 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="podpis-box" id="podpis">
       <h3>Podpiram zahtevo</h3>
       <p class="pz-t">Občina naj v enem letu pripravi in sprejme načrt za čistejši zrak, z odgovornimi osebami, roki in javnim merjenjem učinkov.</p>
-      <p class="pz-more"><a href="#zahteve">Preberi več o zahtevi ↑</a></p>
-      <p>Več ljudi kot podpre, težje je občini reči ne. V Krakovu je 96 % od 4.800 mnenj v javni obravnavi podprlo prepoved in ta je obveljala.</p>
-      <p class="podpore"><span>Podpore do zdaj:</span> <b class="stPod">…</b></p>
+      <p class="pz-more"><span class="podpore">Podpore do zdaj: <b class="stPod">…</b></span> · <a href="#zahteve">Več o zahtevi ↑</a></p>
       <form class="signup" id="signup" novalidate>
         <label for="em">Tvoj e-naslov</label>
         <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="ime@primer.si" required>
         <input class="hp" type="text" id="web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="chk"><input type="checkbox" id="c1" required> Podpiram zahtevo. Moj e-naslov se uporabi samo za štetje podpore, za nič drugega.</label>
+        <label class="chk"><input type="checkbox" id="c1" required> Podpiram zahtevo. E-naslov uporabimo samo za štetje podpore.</label>
         <button class="btn red" type="submit" id="podpisBtn">Podpiram</button>
-        <p class="note" id="signupMsg" aria-live="polite">En e-naslov šteje enkrat. Potrditveni e-mail ni potreben.</p>
+        <p class="note" id="signupMsg" aria-live="polite">En e-naslov šteje enkrat. Potrditev po e-pošti ni potrebna.</p>
       </form>
     </div>
   </div>
@@ -691,6 +693,9 @@ a,button{-webkit-tap-highlight-color:transparent}
     <h2>Kaj lahko narediš ti, že to zimo</h2>
     <p class="lead">Izberi, kar velja zate.</p>
     <div class="choices">
+      <a class="choice main" href="#podpis" id="choicePodpis">
+        <span class="ico" aria-hidden="true">✍️</span><b>Podpiši zahtevo občini</b><span>Najpomembnejši korak: skupaj prisilimo občino k načrtu</span>
+      </a>
       <button class="choice" type="button" aria-expanded="false" aria-controls="p-pomagam" data-panel="p-pomagam">
         <span class="ico" aria-hidden="true">📣</span><b>Povej naprej</b><span>Deli stran s sosedi in prijatelji</span>
       </button>
@@ -799,7 +804,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   if(io) io.observe(bars); else bars.querySelectorAll('.bar').forEach(function(b){b.querySelector('.fill').style.width=b._w;});
 
   // gumbi
-  var choices=document.querySelectorAll('.choice');
+  var choices=document.querySelectorAll('.choice[data-panel]');
   choices.forEach(function(c){
     c.addEventListener('click',function(){
       var open=c.getAttribute('aria-expanded')==='true';
@@ -846,10 +851,9 @@ a,button{-webkit-tap-highlight-color:transparent}
   addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
   fab.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});
   stk.addEventListener('click',function(){document.getElementById('podpriLink').click();});
-  document.getElementById('podpriLink').addEventListener('click',function(e){
-    e.preventDefault(); document.getElementById('podpis').scrollIntoView({behavior:'smooth',block:'start'});
-    setTimeout(function(){document.getElementById('em').focus({preventScroll:true});},600);
-  });
+  function toPodpis(e){ if(e) e.preventDefault(); document.getElementById('podpis').scrollIntoView({behavior:'smooth',block:'start'});
+    if(matchMedia('(pointer:fine)').matches) setTimeout(function(){document.getElementById('em').focus({preventScroll:true});},600); }
+  ['podpriLink','navUkrepaj','choicePodpis'].forEach(function(id){var el=document.getElementById(id); if(el) el.addEventListener('click',toPodpis);});
 
   document.querySelectorAll('a[aria-disabled=true]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
 
