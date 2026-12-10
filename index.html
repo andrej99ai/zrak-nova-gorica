@@ -16,7 +16,7 @@
 <meta property="og:locale" content="sl_SI">
 <meta property="og:url" content="https://zraknovagorica.si/">
 <meta property="og:title" content="Pozimi v Novi Gorici vdihavamo arzen in krom">
-<meta property="og:description" content="Živo stanje zraka, dokazi o škodi za zdravje in pet ukrepov, ki so drugod že delovali. Kaj zahtevamo od občine.">
+<meta property="og:description" content="Živo stanje zraka, dokazi o škodi za zdravje in kaj zahtevamo od občine: načrt za čist zrak v enem letu.">
 <meta property="og:image" content="https://zraknovagorica.si/og.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="Dihamo, kar kurimo: rdeča in dve sivi piki, delci v zraku.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pozimi v Novi Gorici vdihavamo arzen in krom">
-<meta name="twitter:description" content="Živo stanje zraka, dokazi o škodi za zdravje in pet ukrepov, ki so drugod že delovali.">
+<meta name="twitter:description" content="Živo stanje zraka, dokazi o škodi za zdravje in naša zahteva občini.">
 <meta name="twitter:image" content="https://zraknovagorica.si/og.jpg?v=3">
 <style>
 :root{
@@ -165,6 +165,12 @@ details.card.arso>summary .yr{color:var(--red-ink)}
 .demand>p{margin:0}
 .demand::before{content:counter(d);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;font-weight:850;display:grid;place-items:center;font-size:1.1rem}
 .demand h3{margin-bottom:6px}
+.glavna{background:var(--red-soft);border:1.5px solid var(--red);border-radius:var(--radius);padding:22px 24px;margin:6px 0 26px}
+.glavna h3{font-size:1.4rem;margin:0 0 12px}
+.gl3{margin:0 0 12px;padding-left:1.2em;display:grid;gap:6px}
+.gl-z{margin:0;font-size:.92rem;color:var(--muted)}.gl-z b{color:var(--ink)}
+.zg-h{margin:8px 0 4px}.zg-l{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.zgledi .demand{padding-left:22px}.zgledi .demand::before{display:none}
 .demand .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--muted);margin-top:8px}
 .demand .meta b{color:var(--ink)}
 .who{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--line) 70%,transparent);color:var(--ink)}
@@ -343,6 +349,7 @@ section,header{scroll-margin-top:54px}
 .pz{list-style:none;counter-reset:pz;margin:6px 0 6px;padding:0;display:grid;gap:8px}
 .pz li{counter-increment:pz;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-weight:600;line-height:1.35}
 .pz li::before{content:counter(pz);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:.85rem;font-weight:800}
+.pz-t{font-weight:600;font-size:1.05rem;margin:4px 0 6px}
 .pz-more{margin:0 0 14px;font-size:.9rem}.pz-more a{color:#ff9a86}
 .podpis-box h3{margin:0 0 8px;font-size:1.35rem}
 .podpri b{color:var(--red-ink);font-size:1.15rem}
@@ -391,6 +398,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   .tl + .tl::before{display:none}
   .demand{padding:14px 16px 8px 60px}
   .demand::before{left:14px;top:16px;width:32px;height:32px;font-size:1rem}
+  .zgledi .demand{padding-left:16px}.glavna{padding:18px}.glavna h3{font-size:1.2rem}
   .demand .meta{flex-direction:column;gap:6px}
   .cities{grid-template-columns:1fr 1fr;gap:10px}
   .city{padding:14px}
@@ -619,16 +627,22 @@ a,button{-webkit-tap-highlight-color:transparent}
 <section id="zahteve">
   <div class="wrap">
     <div class="eyebrow">Kaj zahtevamo</div>
-    <h2>Pet ukrepov, ki so drugje že delovali</h2>
-    <p class="lead">Ne izmišljujemo si novih rešitev. Vsak ukrep je preizkušen v mestu, ki je imelo enak problem, in ima izmerjen rezultat. Pri vsakem piše, kdo ga lahko sprejme.</p>
+    <h2>Načrt za čist zrak v enem letu</h2>
+    <p class="lead">Ne trdimo, da vemo, kaj je za Novo Gorico najbolje. Zahtevamo eno stvar: da občina pripravi načrt in ga javno izvaja. Spodaj so ukrepi, ki so drugje že delovali, da jih ni treba izumljati na novo.</p>
     <p><a class="podpri" href="#podpis" id="podpriLink"><span>Podpore do zdaj: <b class="stPod">…</b></span> <span>· Podpri tudi ti ↓</span></a></p>
 
-    <div class="demands">
-      <article class="demand">
-        <h3>Načrt za kakovost zraka za Novo Gorico</h3>
-        <p>Pravno zavezujoč načrt z roki in odgovornimi, kot ga že imajo Ljubljana, Maribor, Celje, Kranj, Novo mesto in Murska Sobota.</p>
-        <details class="more"><summary>Zgled in rezultat</summary><div class="in"><p>V njem naj bodo ukrepi spodaj.</p><div class="meta"><span><b>Zgledi:</b> <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2014-01-0958/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-ljubljana" target="_blank" rel="noopener">Ljubljana</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2682/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-maribor" target="_blank" rel="noopener">Maribor</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2681/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-celje" target="_blank" rel="noopener">Celje</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2683/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-kranj" target="_blank" rel="noopener">Kranj</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2332/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-novo-mesto" target="_blank" rel="noopener">Novo mesto</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2331/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-murska-sobota" target="_blank" rel="noopener">Murska Sobota</a></span><span><span class="who drz">Sprejme vlada</span> <span class="who obc">občina ga zahteva in sodeluje</span></span></div></div></details>
-      </article>
+      <div class="glavna">
+        <h3>Občina naj v enem letu pripravi in sprejme načrt za čistejši zrak</h3>
+        <ul class="gl3">
+          <li><b>Ukrepi z odgovornimi osebami</b>: kdo v občini je za kaj odgovoren.</li>
+          <li><b>Roki</b>: do kdaj bo kaj narejeno.</li>
+          <li><b>Merjenje učinkov</b>: kako bomo vsi videli, ali se zrak izboljšuje, z javno objavljenimi meritvami.</li>
+        </ul>
+        <p class="gl-z"><b>Takšne načrte že imajo:</b> <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2014-01-0958/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-ljubljana" target="_blank" rel="noopener">Ljubljana</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2682/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-maribor" target="_blank" rel="noopener">Maribor</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2681/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-celje" target="_blank" rel="noopener">Celje</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2683/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-kranj" target="_blank" rel="noopener">Kranj</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2332/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-novo-mesto" target="_blank" rel="noopener">Novo mesto</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2331/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-murska-sobota" target="_blank" rel="noopener">Murska Sobota</a>.</p>
+      </div>
+    <h3 class="zg-h">Ukrepi, ki so drugje že delovali</h3>
+    <p class="zg-l">Iz teh zgledov lahko občina izbira. Pri vsakem je rezultat, ki so ga izmerili.</p>
+    <div class="demands zgledi">
       <article class="demand">
         <h3>Rok za zamenjavo starih peči in konec odprtih kaminov</h3>
         <p>Peči, starejše od določenega leta, imajo rok uporabe, do katerega jih je treba zamenjati.</p>
@@ -652,16 +666,16 @@ a,button{-webkit-tap-highlight-color:transparent}
     </div>
     <p class="src" style="margin-top:14px">Načrte za kakovost zraka v Sloveniji izdaja vlada z odlokom (zgledi: <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2682/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-maribor" target="_blank" rel="noopener">Maribor</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2681/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-celje" target="_blank" rel="noopener">Celje</a>, <a href="https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2017-01-2683/odlok-o-nacrtu-za-kakovost-zraka-na-obmocju-mestne-obcine-kranj" target="_blank" rel="noopener">Kranj</a>). Za Novo Gorico takega odloka nismo našli. Popolna prepoved trdnih goriv v Krakovu je bila sklep regionalne skupščine, ne mesta.</p>
     <div class="podpis-box" id="podpis">
-      <h3>Podpiram teh 5 zahtev</h3>
-      <ol class="pz"><li>Načrt za kakovost zraka za Novo Gorico</li><li>Rok za zamenjavo starih peči in konec odprtih kaminov</li><li>Nadzor nad kurjenjem odpadnega in barvanega lesa</li><li>Daljinsko ogrevanje ima prednost pred drvmi</li><li>Občinska sredstva za menjavo starih peči</li></ol>
-      <p class="pz-more"><a href="#zahteve">Preberi podrobnosti zahtev ↑</a></p>
+      <h3>Podpiram zahtevo</h3>
+      <p class="pz-t">Občina naj v enem letu pripravi in sprejme načrt za čistejši zrak, z odgovornimi osebami, roki in javnim merjenjem učinkov.</p>
+      <p class="pz-more"><a href="#zahteve">Preberi več o zahtevi ↑</a></p>
       <p>Več ljudi kot podpre, težje je občini reči ne. V Krakovu je 96 % od 4.800 mnenj v javni obravnavi podprlo prepoved in ta je obveljala.</p>
       <p class="podpore"><span>Podpore do zdaj:</span> <b class="stPod">…</b></p>
       <form class="signup" id="signup" novalidate>
         <label for="em">Tvoj e-naslov</label>
         <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="ime@primer.si" required>
         <input class="hp" type="text" id="web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="chk"><input type="checkbox" id="c1" required> Podpiram zahteve. Moj e-naslov se uporabi samo za štetje podpore, za nič drugega.</label>
+        <label class="chk"><input type="checkbox" id="c1" required> Podpiram zahtevo. Moj e-naslov se uporabi samo za štetje podpore, za nič drugega.</label>
         <button class="btn red" type="submit" id="podpisBtn">Podpiram</button>
         <p class="note" id="signupMsg" aria-live="polite">En e-naslov šteje enkrat. Potrditveni e-mail ni potreben.</p>
       </form>
@@ -756,7 +770,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   </div>
 </footer>
 
-<button class="sticky-sign" id="stickySign" type="button" aria-label="Podpri zahteve občini"><span>Podpiram zahteve<small>Podpore do zdaj: <b class="stPod">…</b></small></span><span class="go" aria-hidden="true">→</span></button>
+<button class="sticky-sign" id="stickySign" type="button" aria-label="Podpri zahtevo občini"><span>Podpiram zahtevo<small>Podpore do zdaj: <b class="stPod">…</b></small></span><span class="go" aria-hidden="true">→</span></button>
 <button class="fab-top" id="fabTop" type="button" aria-label="Na vrh strani">↑</button>
 <script src="data/sezona.js"></script>
 <script>
@@ -811,7 +825,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       .then(function(x){
         btn.disabled=false;
         if(x.j&&x.j.ok){ if(x.j.stevilo!=null) stPod(x.j.stevilo);
-          m.innerHTML=x.j.ze?'<span class="ok">Ta e-naslov je že podprl zahteve. Hvala!</span>':'<span class="ok">Hvala! Tvoja podpora je zabeležena.</span> Pošlji stran naprej, da nas bo več.';
+          m.innerHTML=x.j.ze?'<span class="ok">Ta e-naslov je že podprl zahtevo. Hvala!</span>':'<span class="ok">Hvala! Tvoja podpora je zabeležena.</span> Pošlji stran naprej, da nas bo več.';
           if(!x.j.ze){em.value='';document.getElementById('c1').checked=false;} try{localStorage.setItem('podpisano','1');}catch(e){} SIGNED=true; upd(); return; }
         m.textContent= x.s===429?'Preveč podpisov naenkrat. Poskusi znova čez eno uro.': x.j&&x.j.napaka==='email'?'Vpiši veljaven e-naslov.':'Podpisa ni bilo mogoče shraniti. Poskusi znova čez nekaj minut.';
       }).catch(function(){btn.disabled=false;m.textContent='Ni povezave. Poskusi znova čez nekaj minut.';});
