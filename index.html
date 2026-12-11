@@ -423,10 +423,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   .cities{grid-template-columns:1fr}
   nav.top b{font-size:.92rem}
 }
-/* panel: samo stanje zdaj (30 dni je že na gumbu) */
-.now #m30{display:none!important}
-.now .wrap{grid-template-columns:1fr!important}
-.now .part+.part{border:0!important;padding:0!important;margin:0!important}
 </style>
 </head>
 <body>
@@ -455,18 +451,18 @@ a,button{-webkit-tap-highlight-color:transparent}
     <button class="zrak-btn" id="zrakBtn" type="button" aria-expanded="false" aria-controls="now"><span class="zb-main"><span class="zb-top"><span class="live" aria-hidden="true"></span>V živo · meritve ARSO</span><span class="l1">Poglej zrak zdaj</span><span class="mini" id="zbMini" aria-hidden="true"></span><span class="l2" id="zrakBtnTxt">Zadnjih 30 dni in stanje ta trenutek</span></span><span class="zb-cta"><span class="arr" aria-hidden="true">↓</span><span id="zbHint">Tapni</span></span></button>
     <div class="now-wrap" id="nowWrap" inert><div class="now-in"><div class="now" id="now" aria-live="polite" tabindex="-1" style="outline:none">
       <div class="wrap">
+        <div class="part">
+          <span class="lbl">Zrak v Novi Gorici zdaj</span>
+          <span class="pill" id="nowPill">…</span>
+          <span class="val" id="nowVal"></span>
+          <span class="meta" id="nowMeta">Nalagam meritve ARSO …</span>
+        </div>
         <div class="part m30" id="m30">
           <span class="lbl">Zadnjih 30 dni</span>
           <div class="metoda m30" id="metoda30" role="group" aria-label="Kdaj je dan slab?"><span class="mq">Kdaj je dan slab? <small>Izberi:</small></span><span class="mopts"><button type="button" data-m="max" aria-pressed="true"><b>Najslabša ura</b><small>vsaj ena ura nad 15</small></button><button type="button" data-m="avg" aria-pressed="false"><b>Povprečje dneva</b><small>povprečje nad 15 (SZO)</small></button></span></div>
           <span class="cnt" id="cnt30"></span>
           <div class="strip" id="strip30" role="img" aria-label="Zadnjih 30 dni, en kvadratek je en dan"></div>
           <p class="tip30"><span id="tip30"></span> <a href="#sezona">Cela sezona ↓</a></p>
-        </div>
-        <div class="part">
-          <span class="lbl">Zrak v Novi Gorici zdaj</span>
-          <span class="pill" id="nowPill">…</span>
-          <span class="val" id="nowVal"></span>
-          <span class="meta" id="nowMeta">Nalagam meritve ARSO …</span>
         </div>
         <div class="now-foot"><button class="zclose" type="button" id="zClose">Zapri ✕</button><button class="znext" type="button" id="zNext">Nadaljuj ↓</button></div>
       </div>
