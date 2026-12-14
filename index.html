@@ -427,6 +427,18 @@ a,button{-webkit-tap-highlight-color:transparent}
 .now .wrap>.part{background:#22282c;border:1px solid #3a4248;border-radius:14px;padding:14px 16px;margin:0}
 .now .wrap>.part+.part{background:#131a21;border:1px solid #2b3b4a;padding:14px 16px;margin:0}
 .now .wrap>.part.m30 .lbl{color:#9cc4e4;border-left-color:#5b9bd0}
+
+/* VIDEO */
+.vcard{display:flex;gap:28px;align-items:center;margin-top:44px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);max-width:720px}
+.vbox{flex:0 0 200px;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#000;position:relative}
+.vbox video,.vplay img{width:100%;height:100%;object-fit:cover;display:block}
+.vplay{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}
+.vplay:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.vplay-ico{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;padding-left:5px;box-sizing:border-box;box-shadow:0 6px 24px rgba(0,0,0,.45);transition:transform .15s}
+.vplay:hover .vplay-ico{transform:translate(-50%,-50%) scale(1.08)}
+.vtxt h3{font-size:1.35rem;margin:0 0 8px}
+.vtxt p{margin:0 0 8px}
+@media (max-width:640px){.vcard{gap:14px;padding:12px;margin-top:32px}.vbox{flex:0 0 104px}.vplay-ico{width:44px;height:44px;font-size:1.1rem;padding-left:3px}.vtxt .eyebrow{margin-bottom:4px}.vtxt h3{font-size:1.05rem;margin-bottom:6px}.vtxt p{font-size:.92rem}.vtxt p.src{font-size:.78rem;margin:0}.vcard.on{flex-direction:column;align-items:stretch}.vcard.on .vbox{flex:none;width:min(80vw,320px);margin:0 auto}}
 </style>
 </head>
 <body>
@@ -525,6 +537,21 @@ a,button{-webkit-tap-highlight-color:transparent}
         <div class="harm" tabindex="0" data-o="lungs"><div class="ico">🧒</div><div><h3>Astma pri otrocih</h3><p>Otroci vdihnejo več delcev na kilogram telesa.</p></div></div>
         <div class="harm" tabindex="0" data-o="blood"><div class="ico">☠️</div><div><h3>Strupene kovine</h3><p>V delcih v Novi Gorici so našli arzen, baker in krom iz barvanega in impregniranega lesa.</p></div></div>
         <p class="src">Viri: <a href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health" target="_blank" rel="noopener">Svetovna zdravstvena organizacija</a> (srce, kap, rak, pljuča, otroci), <a href="https://www.nova-gorica.si/sl/novice/onesnazenost-zraka-v-novi-gorici-najvecji-vir-delcev-pm2-5-so-individualna-kurisca-na-les/" target="_blank" rel="noopener">UNG in MONG, 2026</a> (kovine, škodljivost delcev).</p>
+      </div>
+    </div>
+
+    <div class="vcard" id="video">
+      <div class="vbox" id="vbox">
+        <button class="vplay" type="button" id="vplay" aria-label="Predvajaj video: celotna zgodba v 1 minuti">
+          <img src="video/zgodba-poster.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+          <span class="vplay-ico" aria-hidden="true">▶</span>
+        </button>
+      </div>
+      <div class="vtxt">
+        <div class="eyebrow">Video</div>
+        <h3>▶ Celotna zgodba v 1 minuti</h3>
+        <p>Od kod je dim, kaj naredi v telesu in kaj lahko spremenimo. Za tiste, ki raje gledajo kot berejo.</p>
+        <p class="src">Zvok se vklopi šele, ko pritisneš predvajaj.</p>
       </div>
     </div>
 
@@ -997,6 +1024,10 @@ a,button{-webkit-tap-highlight-color:transparent}
     })();
   }
 })();
+</script>
+
+<script>
+(function(){var b=document.getElementById('vplay');if(!b)return;b.addEventListener('click',function(){var v=document.createElement('video');v.src='video/zgodba.mp4';v.poster='video/zgodba-poster.jpg';v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';var box=document.getElementById('vbox');document.getElementById('video').classList.add('on');box.innerHTML='';box.appendChild(v);var p=v.play();if(p&&p.catch)p.catch(function(){});v.focus();});})();
 </script>
 </body>
 </html>
