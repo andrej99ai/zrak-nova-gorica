@@ -29,3 +29,6 @@ Spletna stran kampanje za čistejši zimski zrak v Novi Gorici: https://zraknova
 3. GitHub samodejno shranjuje meritve v `data/sezona.js`. Ker je to sprememba, Vercel stran posodobi.
 
 Nič od tega ne potrebuje vklopljenega računalnika.
+
+## Obisk strani
+Število obiskov: Vercel → projekt zrak-nova-gorica → Analytics (brez piškotkov).
