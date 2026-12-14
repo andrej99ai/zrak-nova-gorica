@@ -436,9 +436,9 @@ a,button{-webkit-tap-highlight-color:transparent}
 .vplay:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .vplay-ico{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;padding-left:5px;box-sizing:border-box;box-shadow:0 6px 24px rgba(0,0,0,.45);transition:transform .15s}
 .vplay:hover .vplay-ico{transform:translate(-50%,-50%) scale(1.08)}
-.vtxt h3{font-size:1.35rem;margin:0 0 8px}
+.vtxt h3{font-size:1.35rem;margin:0}
 .vtxt p{margin:0 0 8px}
-@media (max-width:640px){.vcard{gap:14px;padding:12px;margin-top:32px}.vbox{flex:0 0 104px}.vplay-ico{width:44px;height:44px;font-size:1.1rem;padding-left:3px}.vtxt .eyebrow{margin-bottom:4px}.vtxt h3{font-size:1.05rem;margin-bottom:6px}.vtxt p{font-size:.92rem}.vtxt p.src{font-size:.78rem;margin:0}.vcard.on{flex-direction:column;align-items:stretch}.vcard.on .vbox{flex:none;width:min(80vw,320px);margin:0 auto}}
+@media (max-width:640px){.vcard{gap:14px;padding:12px;margin-top:32px}.vbox{flex:0 0 104px}.vplay-ico{width:44px;height:44px;font-size:1.1rem;padding-left:3px}.vtxt .eyebrow{margin-bottom:4px}.vtxt h3{font-size:1.1rem;margin:0}.vtxt p{font-size:.92rem}.vtxt p.src{font-size:.78rem;margin:0}.vcard.on{flex-direction:column;align-items:stretch}.vcard.on .vbox{flex:none;width:min(80vw,320px);margin:0 auto}}
 </style>
 </head>
 <body>
@@ -542,16 +542,13 @@ a,button{-webkit-tap-highlight-color:transparent}
 
     <div class="vcard" id="video">
       <div class="vbox" id="vbox">
-        <button class="vplay" type="button" id="vplay" aria-label="Predvajaj video: celotna zgodba v 1 minuti">
+        <button class="vplay" type="button" id="vplay" aria-label="Predvajaj video: celotna zgodba v eni minuti">
           <img src="video/zgodba-poster.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
           <span class="vplay-ico" aria-hidden="true">▶</span>
         </button>
       </div>
       <div class="vtxt">
-        <div class="eyebrow">Video</div>
-        <h3>▶ Celotna zgodba v 1 minuti</h3>
-        <p>Od kod je dim, kaj naredi v telesu in kaj lahko spremenimo. Za tiste, ki raje gledajo kot berejo.</p>
-        <p class="src">Zvok se vklopi šele, ko pritisneš predvajaj.</p>
+        <h3>Celotna zgodba v eni minuti</h3>
       </div>
     </div>
 
