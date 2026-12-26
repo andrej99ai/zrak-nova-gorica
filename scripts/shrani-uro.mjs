@@ -11,7 +11,23 @@ const data = JSON.parse(src.slice(src.indexOf(PREDPONA) + PREDPONA.length).repla
 data.ure ||= {};
 data.dnevi ||= {};
 
-const xml = await (await fetch('https://www.arso.gov.si/xml/zrak/ones_zrak_urni_podatki_zadnji.xml')).text();
+// ARSO se občasno ne odzove, zato poskusimo do petkrat z vedno daljšim premorom
+const URL_ARSO = 'https://www.arso.gov.si/xml/zrak/ones_zrak_urni_podatki_zadnji.xml';
+const POSKUSOV = 5;
+async function preberiArso() {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(URL_ARSO, { signal: AbortSignal.timeout(30000) });
+      if (!r.ok) throw new Error('ARSO ' + r.status);
+      return await r.text();
+    } catch (e) {
+      console.log(`Poskus ${i}/${POSKUSOV} ni uspel:`, e.cause?.message || e.message);
+      if (i === POSKUSOV) throw e;
+      await new Promise((ok) => setTimeout(ok, i * 15000));
+    }
+  }
+}
+const xml = await preberiArso();
 const p = preberiPostajo(xml);
 if (!p || p.pm25 == null || !p.do) { console.log('Ni nove meritve PM2,5.'); process.exit(0); }
 
