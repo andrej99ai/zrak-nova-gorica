@@ -61,11 +61,16 @@ p{margin:0 0 1em}
 
 nav.top{position:sticky;top:0;z-index:10;background:rgba(14,16,18,.92);backdrop-filter:blur(6px);color:#fff}
 nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:54px}
-nav.top ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:.9rem}
+nav.top ul{display:flex;align-items:center;gap:18px;list-style:none;margin:0;padding:0;font-size:.9rem}
 nav.top a{color:#dfe3e6;text-decoration:none}
 nav.top a:hover{color:#fff}
 nav.top .cta{background:var(--red);color:#fff;padding:5px 12px;border-radius:99px;font-weight:700}
-@media (max-width:820px){nav.top ul li:not(:last-child){display:none}}
+.deli-top{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:700;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.deli-top:hover{background:rgba(255,255,255,.1)}
+.deli-ico{flex:none}
+nav.top b,nav.top .cta{white-space:nowrap}
+@media (max-width:820px){nav.top ul li:not(:last-child):not(.nav-deli){display:none}nav.top ul{gap:8px}}
+@media (max-width:350px){.deli-top{padding:6px 9px}.deli-top span{display:none}}
 .theme-toggle{font:inherit;font-size:.85rem;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:99px;padding:4px 10px;cursor:pointer}
 
 /* HERO */
@@ -206,8 +211,6 @@ a.choice{text-decoration:none}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
 .stat{font-size:2rem;font-weight:850;color:var(--red-ink);line-height:1.1;margin-bottom:6px}
-.share{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.share textarea{font:inherit;flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 .note{font-size:.88rem;color:var(--muted)}
 
 footer{background:var(--smoke);color:#cfd4d8;padding:56px 0;font-size:.92rem}
@@ -366,7 +369,19 @@ section,header{scroll-margin-top:54px}
 .sticky-sign .go{font-size:1.2rem}
 @media (min-width:700px){.sticky-sign{left:50%;right:auto;width:440px;transform:translate(-50%,20px)}.sticky-sign.on{transform:translate(-50%,0)}}
 @media (prefers-reduced-motion:reduce){.fab-top,.sticky-sign{transition:none}}
-.social{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.po-podpisu{margin-top:4px}
+.po-podpisu .btn{gap:9px}
+.deli-okno{width:min(420px,calc(100vw - 32px));padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.deli-okno::backdrop{background:rgba(0,0,0,.65)}
+.deli-glava{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.deli-glava h3{margin:0;font-size:1.25rem}
+.deli-zapri{width:44px;height:44px;margin:-8px -10px -8px 0;border:0;border-radius:50%;background:transparent;color:var(--muted);font:inherit;font-size:1.2rem;cursor:pointer}
+.deli-zapri:hover{color:var(--ink)}
+.deli-besedilo{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:.93rem;line-height:1.45;overflow-wrap:anywhere}
+.deli-izbire{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.deli-izbire>*{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.deli-izbire>*:hover{border-color:var(--red)}
+.deli-okno .note{margin:12px 0 0;min-height:1.6em}
 @media (max-width:640px){.signup .btn{justify-self:stretch;justify-content:center}}
 img,svg,canvas{max-width:100%}
 a,button{-webkit-tap-highlight-color:transparent}
@@ -414,7 +429,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   .choice b{margin:0;font-size:1.05rem}
   .panel{padding:18px}
   .grid3{grid-template-columns:1fr}
-  .share .btn{width:100%;justify-content:center}
+  .po-podpisu .btn{width:100%;justify-content:center}
   .draft{position:static;display:block;border-radius:0;text-align:center;font-size:.7rem;padding:4px;opacity:1}
   footer{padding:40px 0}
 }
@@ -455,6 +470,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       <li><a href="#sezona">Sezona</a></li>
       <li><a href="#obljube">Obljube</a></li>
       <li><a href="#zahteve">Zahteve</a></li>
+      <li class="nav-deli"><button class="deli-top" type="button" data-deli aria-label="Deli stran s prijatelji"><svg class="deli-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg><span>Deli</span></button></li>
       <li><a class="cta" href="#podpis" id="navUkrepaj">Podpiši</a></li>
     </ul>
   </div>
@@ -711,6 +727,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <button class="btn red" type="submit" id="podpisBtn">Podpiram</button>
         <p class="note" id="signupMsg" aria-live="polite">En e-naslov šteje enkrat. Potrditev po e-pošti ni potrebna.</p>
       </form>
+      <div class="po-podpisu" id="poPodpisu" hidden><button class="btn red" type="button" data-deli><svg class="deli-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>Deli s prijatelji</button></div>
     </div>
   </div>
 </section>
@@ -726,8 +743,8 @@ a,button{-webkit-tap-highlight-color:transparent}
       <a class="choice main" href="#podpis" id="choicePodpis">
         <span class="ico" aria-hidden="true">✍️</span><b>Podpiši zahtevo občini</b><span>Najpomembnejši korak: skupaj prisilimo občino k načrtu</span>
       </a>
-      <button class="choice" type="button" aria-expanded="false" aria-controls="p-pomagam" data-panel="p-pomagam">
-        <span class="ico" aria-hidden="true">📣</span><b>Povej naprej</b><span>Deli stran s sosedi in prijatelji</span>
+      <button class="choice main" type="button" data-deli>
+        <span class="ico" aria-hidden="true">📣</span><b>Deli s prijatelji</b><span>Besedilo in povezava sta že pripravljena</span>
       </button>
       <button class="choice" type="button" aria-expanded="false" aria-controls="p-kurim" data-panel="p-kurim">
         <span class="ico" aria-hidden="true">🔥</span><b>Če kuriš na drva</b><span>Tako bo manj dima</span>
@@ -735,18 +752,6 @@ a,button{-webkit-tap-highlight-color:transparent}
       <button class="choice" type="button" aria-expanded="false" aria-controls="p-pec" data-panel="p-pec">
         <span class="ico" aria-hidden="true">🔧</span><b>Zamenjaj staro peč</b><span>Subvencije in brezplačno svetovanje</span>
       </button>
-    </div>
-
-    <div class="panel" id="p-pomagam" role="region" aria-label="Povej naprej">
-      <h3>Pošlji naprej</h3>
-      <div class="share">
-        <textarea id="shareText" rows="3" readonly>Ste vedeli, da pozimi v Novi Gorici vdihavamo arzen in krom iz dima? Delci pri nas so med najškodljivejšimi v Evropi. Poglejte dokaze in kaj lahko naredimo: https://zraknovagorica.si</textarea>
-        <button class="btn dark" type="button" id="copyBtn">Kopiraj</button>
-      </div>
-      <p class="note" id="copyMsg" aria-live="polite"></p>
-      <h3 style="margin-top:22px">Sledi opozorilom o slabem zraku</h3>
-      <p>Pripravljamo Facebook stran in Instagram profil. Ko bo zrak v Novi Gorici slab, bomo tam objavili opozorilo z izmerjeno vrednostjo.</p>
-      <p class="social"><a class="btn dark" href="#" aria-disabled="true" title="Povezava bo dodana, ko bo stran ustvarjena">Facebook</a> <a class="btn dark" href="#" aria-disabled="true" title="Povezava bo dodana, ko bo profil ustvarjen">Instagram</a> <span class="assume" title="Facebook stran in Instagram profil še ne obstajata.">osnutek</span></p>
     </div>
 
     <div class="panel" id="p-kurim" role="region" aria-label="Pravilno kurjenje">
@@ -797,7 +802,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <li>Kdo lahko sprejme posamezen ukrep je naša presoja. Besedila ljubljanskega odloka nismo mogli prebrati v celoti, pristojnosti redarstva pa še nismo preverili.</li>
         <li>Številke drugih mest so povzete po navedenih virih.</li>
         <li>Vse meritve so urne meritve PM2,5 na postaji ARSO NG Grčna. Gumb pod naslovom odpre okvir, ki pokaže ČIST ali SLAB glede na zadnjo urno meritev (ČIST do 15 µg/m³) in najvišjo uro današnjega dne, poleg tega pa zadnjih 30 dni, kjer je dan privzeto slab, če je vsaj ena urna meritev presegla 15 µg/m³; z gumbom lahko preklopiš na povprečje dneva (SZO), izbira velja tudi za pregled sezone. V pregledu sezone je dan privzeto slab, če je vsaj ena urna meritev presegla 15 µg/m³. Ta vrednost je priporočilo Svetovne zdravstvene organizacije, ki je sicer določeno za 24-urno povprečje, zato je ta prikaz strožji od uradnega merila. Z gumbom »Povprečje dneva (SZO)« vidiš tudi uradno merilo. Zakonske meje EU so višje (dnevna meja od leta 2030: 25 µg/m³ kot povprečje). Prikazujemo sezone od 2025/26 naprej.</li>
-        <li>Obrazec za podporo shrani samo e-naslov in čas podpisa v zaščiteno bazo (Upstash, strežnik v EU). En e-naslov šteje enkrat. Potrditvenega e-maila zaenkrat ni, zato števec ne more izključiti vsakega izmišljenega naslova. Facebook stran in Instagram profil še ne obstajata.</li>
+        <li>Obrazec za podporo shrani samo e-naslov in čas podpisa v zaščiteno bazo (Upstash, strežnik v EU). En e-naslov šteje enkrat. Potrditvenega e-maila zaenkrat ni, zato števec ne more izključiti vsakega izmišljenega naslova.</li>
       </ul>
     </div>
     </details>
@@ -805,6 +810,17 @@ a,button{-webkit-tap-highlight-color:transparent}
   </div>
 </footer>
 
+<dialog class="deli-okno" id="deliOkno" aria-labelledby="deliNaslov">
+  <div class="deli-glava"><h3 id="deliNaslov">Deli s prijatelji</h3><button class="deli-zapri" id="deliZapri" type="button" aria-label="Zapri">✕</button></div>
+  <p class="deli-besedilo" id="deliBesedilo"></p>
+  <div class="deli-izbire">
+    <a id="deliWa" target="_blank" rel="noopener">WhatsApp</a>
+    <a id="deliFb" target="_blank" rel="noopener">Facebook</a>
+    <a id="deliMail">E-pošta</a>
+    <button id="deliKopiraj" type="button">Kopiraj</button>
+  </div>
+  <p class="note" id="deliMsg" aria-live="polite"></p>
+</dialog>
 <button class="sticky-sign" id="stickySign" type="button" aria-label="Podpri zahtevo občini"><span>Podpiram zahtevo<small>Podpore do zdaj: <b class="stPod">…</b></small></span><span class="go" aria-hidden="true">→</span></button>
 <button class="fab-top" id="fabTop" type="button" aria-label="Na vrh strani">↑</button>
 <script src="data/sezona.js"></script>
@@ -843,10 +859,28 @@ a,button{-webkit-tap-highlight-color:transparent}
     });
   });
 
-  document.getElementById('copyBtn').addEventListener('click',function(){
-    var i=document.getElementById('shareText'), m=document.getElementById('copyMsg'); i.select(); var ok=false;
-    try{ if(navigator.clipboard){navigator.clipboard.writeText(i.value);ok=true;} else {ok=document.execCommand('copy');} }catch(e){}
-    m.textContent= ok?'Besedilo je kopirano.':'Označi besedilo in ga kopiraj ročno (Ctrl+C).';
+  // deljenje: na telefonu sistemski meni, drugje okno z izbirami
+  var DELI={title:'Zrak v Novi Gorici',text:'Pozimi v Novi Gorici dihamo dim iz kurišč. Poglej, kakšen je zrak zdaj, in podpiši zahtevo občini:',url:'https://zraknovagorica.si'};
+  var deliVse=DELI.text+' '+DELI.url, okno=document.getElementById('deliOkno'), deliMsg=document.getElementById('deliMsg');
+  document.getElementById('deliBesedilo').textContent=deliVse;
+  document.getElementById('deliWa').href='https://wa.me/?text='+encodeURIComponent(deliVse);
+  document.getElementById('deliFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(DELI.url);
+  document.getElementById('deliMail').href='mailto:?subject='+encodeURIComponent(DELI.title)+'&body='+encodeURIComponent(deliVse);
+  function odpriOkno(){deliMsg.textContent=''; if(!okno.open) okno.showModal();}
+  function deli(){
+    if(navigator.share && matchMedia('(pointer:coarse)').matches)
+      navigator.share(DELI).catch(function(e){if(e.name!=='AbortError') odpriOkno();});
+    else odpriOkno();
+  }
+  document.querySelectorAll('[data-deli]').forEach(function(b){b.addEventListener('click',deli);});
+  document.getElementById('deliZapri').addEventListener('click',function(){okno.close();});
+  okno.addEventListener('click',function(e){if(e.target!==okno) return; var r=okno.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) okno.close();});
+  document.getElementById('deliKopiraj').addEventListener('click',function(){
+    var p=navigator.clipboard?navigator.clipboard.writeText(deliVse):Promise.reject();
+    p.then(function(){deliMsg.textContent='Besedilo in povezava sta kopirana.';},function(){
+      getSelection().selectAllChildren(document.getElementById('deliBesedilo'));
+      deliMsg.textContent='Besedilo je označeno. Kopiraj ga s Ctrl+C.';
+    });
   });
 
   document.getElementById('signup').addEventListener('submit',function(e){
@@ -860,7 +894,8 @@ a,button{-webkit-tap-highlight-color:transparent}
       .then(function(x){
         btn.disabled=false;
         if(x.j&&x.j.ok){ if(x.j.stevilo!=null) stPod(x.j.stevilo);
-          m.innerHTML=x.j.ze?'<span class="ok">Ta e-naslov je že podprl zahtevo. Hvala!</span>':'<span class="ok">Hvala! Tvoja podpora je zabeležena.</span> Pošlji stran naprej, da nas bo več.';
+          m.innerHTML=x.j.ze?'<span class="ok">Ta e-naslov je že podprl zahtevo. Hvala!</span>':'<span class="ok">Hvala! Tvoja podpora je zabeležena.</span> Deli stran naprej, da nas bo več.';
+          document.getElementById('poPodpisu').hidden=false;
           if(!x.j.ze){em.value='';document.getElementById('c1').checked=false;} try{localStorage.setItem('podpisano','1');}catch(e){} SIGNED=true; upd(); return; }
         m.textContent= x.s===429?'Preveč podpisov naenkrat. Poskusi znova čez eno uro.': x.j&&x.j.napaka==='email'?'Vpiši veljaven e-naslov.':'Podpisa ni bilo mogoče shraniti. Poskusi znova čez nekaj minut.';
       }).catch(function(){btn.disabled=false;m.textContent='Ni povezave. Poskusi znova čez nekaj minut.';});
